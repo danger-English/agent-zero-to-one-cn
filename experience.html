@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实战经验 — 从零到上线的完整路径 | Claude Code Intro</title>
+<meta name="description" content="基于 claude-code-intro 项目的实战经验：工具选择、架构设计、常见问题、交互设计、粒子背景、部署上线的完整路径。">
+<meta property="og:title" content="实战经验 — 从零到上线的完整路径">
+<meta property="og:description" content="一个英语专业大学生用 Claude Code 做网站的完整实战经验分享。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>▸</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@200;300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1.0.0">
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo">claude code</a>
+  <div class="nav-links">
+    <a href="index.html">为什么用</a>
+    <a href="install.html">怎么安装</a>
+    <a href="usage.html">怎么用好</a>
+    <a href="skills.html">Skills</a>
+    <a href="experience.html" class="active">实战经验</a>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- HERO -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section class="hero" style="min-height:65vh;">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">// field report</p>
+    <h1 style="min-height:60px;">
+      <span class="decode" data-decode-hero data-decode-delay="800" data-text="从零到上线的实战经验">从零到上线的实战经验</span>
+    </h1>
+    <p class="hero-sub">
+      <span class="decode" data-decode-hero data-decode-delay="2200" data-text="一个英语专业大学生的 AI 编程实践">一个英语专业大学生的 AI 编程实践</span><br>
+      <span class="decode" data-decode-hero data-decode-delay="3000" data-text="从第一行代码到网站上线的完整路径">从第一行代码到网站上线的完整路径</span>
+    </p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- 一、为什么选 Claude Code -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="reveal" style="max-width:680px;margin:0 auto;">
+      <div class="section-tag">工具选择</div>
+      <h2 class="section-title" style="margin-bottom:28px;">
+        <span class="decode" data-text="为什么选 Claude Code">为什么选 Claude Code</span>
+      </h2>
+      <div class="prose">
+        <p>作为一个英语专业的学生，我并没有系统学过前端开发。但我想做一个中文入门网站，向不了解 Claude Code 的人展示它能参与哪些项目环节。问题来了：我不会写代码，怎么办？</p>
+        <p>我的做法是——<strong style="color:var(--ink);">用 Claude Code 来做这个 Claude Code 入门网站</strong>，把过程本身变成一个可检查的个人案例。</p>
+        <p>Claude Code 不只是代码补全工具；在授权范围内，它可以读取项目、修改文件和运行命令。我的职责是写清需求、审查改动并验证最终结果。</p>
+      </div>
+      <blockquote class="pull-quote">
+        "这个项目的实际路径：描述需求 → 生成候选实现 → 本地预览 → 发现问题 → 继续迭代。工具缩短了试错路径，但没有替代审查。"
+      </blockquote>
+      <div class="prose" style="margin-top:24px;">
+        <p>对我的个人实践而言，不必先成为前端专家，但必须逐步建立审美判断、产品思维和验证能力。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- 二、安装与配置 -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section class="section" style="background:var(--bg-alt);">
+  <div class="container">
+    <div class="section-hd reveal">
+      <div class="section-tag">getting started</div>
+      <h2 class="section-title">安装与配置</h2>
+      <p class="section-desc">以官方安装和登录为主路径，多模型配置作为独立的第三方实验</p>
+    </div>
+    <div class="exp-grid" style="max-width:800px;margin:0 auto;">
+      <div class="exp-step reveal">
+        <div class="exp-step-num">1</div>
+        <div class="exp-step-body">
+          <h3>核对系统与地区支持</h3>
+          <p>先阅读 Anthropic 官方安装文档，确认操作系统、账户和所在地区符合当前要求。</p>
+        </div>
+      </div>
+      <div class="exp-step reveal">
+        <div class="exp-step-num">2</div>
+        <div class="exp-step-body">
+          <h3>安装 Claude Code</h3>
+          <p>macOS/Linux 使用官方原生安装脚本，Windows 使用官方 PowerShell 安装脚本；具体命令见安装页。</p>
+        </div>
+      </div>
+      <div class="exp-step reveal">
+        <div class="exp-step-num">3</div>
+        <div class="exp-step-body">
+          <h3>登录或配置可选扩展</h3>
+          <p>默认使用官方 Claude 账户；如需 GPT、GLM 等多模型实验，只从 CC Switch 上游渠道安装并核对各方条款。</p>
+        </div>
+      </div>
+      <div class="exp-step reveal">
+        <div class="exp-step-num">4</div>
+        <div class="exp-step-body">
+          <h3>启动</h3>
+          <p><code>cd</code> 到项目目录，输入 <code>claude</code> 启动</p>
+        </div>
+      </div>
+    </div>
+    <div class="callout callout-warn reveal" style="max-width:680px;margin:40px auto 0;">
+      <div class="callout-label">↳ 提示</div>
+      <p>建议在项目根目录创建 <code>CLAUDE.md</code>，写明项目信息、边界和验证命令。保持内容简洁；较长的背景资料拆到独立文档并按需链接。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- 三、项目架构设计 -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-hd reveal">
+      <div class="section-tag">architecture</div>
+      <h2 class="section-title">项目架构设计</h2>
+      <p class="section-desc">好的架构是成功的一半——先和 Claude Code 对齐结构，再动手写代码</p>
+    </div>
+    <div class="reveal" style="max-width:680px;margin:0 auto;">
+      <div class="prose">
+        <p>采用扁平结构，四个页面各一个 HTML 文件，共享样式和脚本：</p>
+      </div>
+      <div class="code-block">
+        <button class="copy-btn">Copy</button>
+        <code>claude-code-intro/
+├── index.html          # 首页：为什么要用
+├── install.html        # 安装页：怎么安装
+├── usage.html          # 使用页：怎么用好
+├── skills.html         # 进阶页：Skill 推荐
+├── experience.html     # 实战页：开发经验
+├── style.css           # 共享样式（四页统一）
+├── shared.js           # 共享交互逻辑
+├── particles.js        # Three.js 粒子背景
+├── three.min.js        # Three.js 本地副本
+└── images/             # 截图和素材</code>
+      </div>
+      <div class="prose" style="margin-top:24px;">
+        <p>设计风格采用"编辑终端美学"——深色背景 + 琥珀强调色 + 终端绿 + 奶白文字。所有颜色通过 CSS 变量统一管理：</p>
+      </div>
+      <div class="code-block">
+        <button class="copy-btn">Copy</button>
+        <code>--bg: #090909       /* 深黑背景 */
+--accent: #F5A623   /* 琥珀强调 */
+--success: #2DD4A8  /* 终端绿 */
+--ink: #F2EDE8      /* 奶白文字 */</code>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- 四、常见问题与解决 -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section class="section" style="background:var(--bg-alt);">
+  <div class="container">
+    <div class="section-hd reveal">
+      <div class="section-tag">troubleshooting</div>
+      <h2 class="section-title">常见问题与解决</h2>
+      <p class="section-desc">每个环节都会遇到问题——关键是怎么解决</p>
+    </div>
+    <div class="exp-grid" style="max-width:900px;margin:0 auto;">
+
+      <div class="callout callout-warn reveal">
+        <div class="callout-label">↳ 图片加载慢</div>
+        <p><strong style="color:var(--ink);">问题：</strong>游戏截图 game.png 有 5MB，加载好几秒。</p>
+        <p><strong style="color:var(--ink);">解决：</strong>PNG 转 JPG（391KB），压缩率超过 90%。照片类图片 JPG 压缩效果远好于 PNG。</p>
+      </div>
+
+      <div class="callout callout-warn reveal">
+        <div class="callout-label">↳ CDN 被墙</div>
+        <p><strong style="color:var(--ink);">问题：</strong>Three.js 通过外部 CDN 引入，会增加第三方可用性依赖。</p>
+        <p><strong style="color:var(--ink);">解决：</strong>在确认 MIT License 并保留版权声明后，将 Three.js r128 随站点托管（603KB），script 标签加 <code>defer</code> 避免阻塞渲染。第三方依赖是否本地托管，必须先核对许可证。</p>
+      </div>
+
+      <div class="callout callout-warn reveal">
+        <div class="callout-label">↳ 交互效果不生效</div>
+        <p><strong style="color:var(--ink);">问题：</strong>JS 交互在某些页面不工作。</p>
+        <p><strong style="color:var(--ink);">解决：</strong>检查脚本加载顺序，确保 script 在对应 HTML 之后，或使用 DOMContentLoaded。四页共享 shared.js，HTML 结构必须一致。</p>
+      </div>
+
+      <div class="callout callout-warn reveal">
+        <div class="callout-label">↳ 移动端适配</div>
+        <p><strong style="color:var(--ink);">问题：</strong>桌面端效果好，手机布局错乱。</p>
+        <p><strong style="color:var(--ink);">解决：</strong>用 <code>clamp()</code> 做流式排版，CSS Grid <code>auto-fill + minmax</code> 做自适应网格，粒子背景在移动端自动降级。</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- 五、页面板块设计 -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-hd reveal">
+      <div class="section-tag">page design</div>
+      <h2 class="section-title">页面板块设计</h2>
+      <p class="section-desc">每个页面有明确目标，板块围绕目标组织</p>
+    </div>
+    <div class="exp-grid exp-grid-4" style="max-width:1000px;margin:0 auto;">
+
+      <div class="exp-page-card reveal">
+        <div class="exp-page-char">首</div>
+        <h3>首页 · 为什么用</h3>
+        <div class="prose" style="font-size:13px;">
+          <p>Hero 终端打字动画 + 手机预览卡片，先说明项目定位。作品展示区用个人案例呈现从需求到验证的过程。</p>
+        </div>
+      </div>
+
+      <div class="exp-page-card reveal">
+        <div class="exp-page-char" style="color:var(--success);">装</div>
+        <h3>安装页 · 怎么装</h3>
+        <div class="prose" style="font-size:13px;">
+          <p>按平台和 GitHub 可访问性分流，步骤可视化高亮编号，止步于“能跑起来”。</p>
+        </div>
+      </div>
+
+      <div class="exp-page-card reveal">
+        <div class="exp-page-char" style="color:var(--term-blue);">用</div>
+        <h3>使用页 · 怎么用</h3>
+        <div class="prose" style="font-size:13px;">
+          <p>CLAUDE.md 四层体系金字塔组件，全局模板可直接复用。核心论点：约束先行比 Prompt 技巧重要。</p>
+        </div>
+      </div>
+
+      <div class="exp-page-card reveal">
+        <div class="exp-page-char" style="color:var(--term-red);">技</div>
+        <h3>进阶页 · Skill</h3>
+        <div class="prose" style="font-size:13px;">
+          <p>实习生类比解释 Prompt vs Skill vs MCP，五个推荐 Skill 大字锚点 + 终端安装演示 + 上游源码入口。</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- 六、交互设计 -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section class="section" style="background:var(--bg-alt);">
+  <div class="container">
+    <div class="section-hd reveal">
+      <div class="section-tag">interactions</div>
+      <h2 class="section-title">交互设计</h2>
+      <p class="section-desc">交互是让网站"活起来"的关键</p>
+    </div>
+    <div class="reveal" style="max-width:720px;margin:0 auto;">
+      <div class="prose">
+        <p><strong style="color:var(--ink);">滚动驱动动画</strong> — IntersectionObserver 实现元素进入视口时的 reveal 动画，展示区使用交错动画依次出现。</p>
+        <p><strong style="color:var(--ink);">终端打字动画</strong> — 首页 Hero 模拟终端输入 prompt，逐字符显示带闪烁光标。完成后滑入手机预览卡片，时序精确到毫秒。</p>
+        <p><strong style="color:var(--ink);">自定义光标</strong> — 每页不同颜色的发光光标球，lerp 平滑跟随。悬停标题时标题颜色过渡到光标色。移动端自动隐藏。</p>
+        <p><strong style="color:var(--ink);">解码动画</strong> — Hero 标题以字符乱码 → 逐个解码浮现。首页立即触发，其他页面滚动触发。</p>
+        <p><strong style="color:var(--ink);">Tab 切换与代码复制</strong> — Mac/Windows 切换用 data-tab 模式，代码块右上角 Copy 按钮一键复制。</p>
+        <p><strong style="color:var(--ink);">按钮涟漪与计数器</strong> — 按钮点击涟漪扩散效果，统计数字滚动递增动画。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- 七、粒子背景实现 -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-hd reveal">
+      <div class="section-tag">particles</div>
+      <h2 class="section-title">粒子背景实现</h2>
+      <p class="section-desc">2200 个粒子漂浮，鼠标力场交互，近距自动连线</p>
+    </div>
+    <div class="reveal" style="max-width:680px;margin:0 auto;">
+      <div class="prose">
+        <p>选择 Three.js 而非 Canvas 2D，因为 WebGL 渲染性能更好，能轻松处理 2000+ 粒子的实时计算。</p>
+        <p>核心实现：Float32Array 存储 2200 个粒子坐标，每帧更新漂浮 + 鼠标推开 + 弹性回拉 + 连线。每页独立色调。</p>
+      </div>
+      <div class="code-block">
+        <button class="copy-btn">Copy</button>
+        <code>// 每页独立色调
+'index.html':   { core: 0xf5a623, glow: 0x2dd4a8 }  // 琥珀+绿
+'install.html': { core: 0xffbd2e, glow: 0xf5a623 }  // 黄+琥珀
+'usage.html':   { core: 0x2dd4a8, glow: 0xf5a623 }  // 绿+琥珀
+'skills.html':  { core: 0xf5a623, glow: 0x60a5fa }  // 琥珀+蓝</code>
+      </div>
+      <div class="prose" style="margin-top:24px;">
+        <p>性能优化：像素比限制 ≤2、滚动最低 15% 可见度、移动端自动降级、加载失败静默跳过。</p>
+        <p>半透明穿透设计：卡片背景用 rgba 半透明值，粒子透过内容区域隐约可见，营造深度感。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- 八、网站上线 -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section class="section" style="background:var(--bg-alt);">
+  <div class="container">
+    <div class="section-hd reveal">
+      <div class="section-tag">deployment</div>
+      <h2 class="section-title">网站上线</h2>
+      <p class="section-desc">GitHub Pages 默认地址与自定义域名是同一套托管内容</p>
+    </div>
+    <div class="exp-grid" style="max-width:800px;margin:0 auto;">
+
+      <div class="exp-deploy-card reveal">
+        <div class="exp-deploy-badge">免费方案</div>
+        <h3>GitHub Pages</h3>
+        <div class="prose" style="font-size:13px;">
+          <p>创建 GitHub 仓库 → Settings → Pages → 选择 master 分支。推送代码即自动部署。</p>
+          <p><strong style="color:var(--ink);">优点：</strong>完全免费，自动部署，版本控制。</p>
+          <p><strong style="color:var(--ink);">特点：</strong>使用 GitHub 提供的默认域名，无需额外配置域名。</p>
+        </div>
+      </div>
+
+      <div class="exp-deploy-card reveal">
+        <div class="exp-deploy-badge" style="background:var(--success);">品牌地址</div>
+        <h3>自定义域名 + GitHub Pages</h3>
+        <div class="prose" style="font-size:13px;">
+          <p>购买有权使用的域名，在 DNS 中按 GitHub Pages 文档配置记录，并在仓库中设置自定义域名。</p>
+          <p><strong style="color:var(--ink);">优点：</strong>地址更容易识别，仍保留 GitHub Pages 的部署流程与 HTTPS。</p>
+          <p><strong style="color:var(--ink);">边界：</strong>更换域名不会自动改变托管线路，也不保证访问速度；价格、备案和可用性以注册商及当地规则为准。</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- 九、上线后优化 + 总结 -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-hd reveal">
+      <div class="section-tag">iteration</div>
+      <h2 class="section-title">上线后优化</h2>
+      <p class="section-desc">上线不是终点——优化闭环只需三步</p>
+    </div>
+    <div class="reveal" style="max-width:680px;margin:0 auto;">
+      <div class="prose">
+        <p><strong style="color:var(--ink);">Step 1：</strong>发现问题（自己浏览或收集用户反馈）</p>
+        <p><strong style="color:var(--ink);">Step 2：</strong>让 Claude Code 修改（描述问题，直接改代码）</p>
+        <p><strong style="color:var(--ink);">Step 3：</strong>推送到 GitHub（git push，网站自动更新）</p>
+      </div>
+      <div class="code-block" style="margin-top:20px;">
+        <button class="copy-btn">Copy</button>
+        <code># 优化闭环
+发现体验问题 → 告诉 Claude Code → 它改代码 → git push → 网站更新
+# 就这么简单</code>
+      </div>
+      <div class="prose" style="margin-top:28px;">
+        <p>从首次上线到稳定版本，6 天经历了多轮迭代：新增 Skills 页面 → 补充模型链接 → 粒子背景全站应用 → 图片压缩 5MB→391KB → Hero 手机预览卡片。每次只改一个点，持续交付。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- 总结 CTA -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section class="section" style="background:var(--bg-alt);">
+  <div class="container">
+    <div class="reveal" style="max-width:680px;margin:0 auto;text-align:center;">
+      <div class="section-tag">takeaway</div>
+      <h2 class="section-title" style="margin-bottom:28px;line-height:1.25;">
+        <span class="decode" data-text="核心经验">核心经验</span>
+      </h2>
+      <div class="prose" style="margin-bottom:36px;">
+        <p><strong style="color:var(--ink);">约束先行</strong> — CLAUDE.md 写得好，AI 才能稳定产出高质量代码。</p>
+        <p><strong style="color:var(--ink);">审美判断力</strong> — 你不需要会写，但需要知道什么是好的。</p>
+        <p><strong style="color:var(--ink);">迭代优于一次性</strong> — 先做 MVP，再逐步优化，每次只改一个点。</p>
+        <p><strong style="color:var(--ink);">依赖治理</strong> — 外部依赖要核对许可证、来源、可用性与降级方式，不能为了方便而随意镜像。</p>
+      </div>
+      <blockquote class="pull-quote" style="text-align:left;margin-bottom:36px;">
+        "这个网站记录了一个非前端专业维护者如何借助 Agent 完成中文入门站：从小型原型开始，逐项审查，再把经验沉淀为可复用材料。"
+      </blockquote>
+      <div style="margin-bottom:36px;">
+        <a href="starter-prompt.md" class="btn btn-primary" download style="margin-bottom:12px;display:inline-block;">下载启动包 (starter-prompt.md)</a>
+        <p class="hint-text" style="margin-top:8px;">复制模板后补充目标、边界和验收标准，再从小型页面开始</p>
+      </div>
+      <div class="btn-group">
+        <a href="install.html" class="btn btn-primary">立即安装</a>
+        <a href="index.html" class="btn btn-secondary">返回首页</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-mark">Made with Claude Code</div>
+  <p class="footer-line">by 小满 · 2026</p>
+  <p class="footer-line en">This page was made by Claude Code — and so can yours.</p>
+</footer>
+
+<script defer src="three.min.js"></script>
+<script defer src="particles.js"></script>
+<script src="shared.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skill Concierge — 全网 Skill 检索实验</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=1.0.0">
+  <style>
+    /* ── Prototype-specific styles ── */
+    .proto-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: var(--nav-h);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 var(--gutter);
+      background: rgba(9,9,9,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(245,166,35,0.1);
+    }
+    .proto-nav .logo { font-family: var(--ff-mono); font-weight: 700; font-size: 14px; color: var(--accent); letter-spacing: 0.05em; }
+    .proto-nav .logo span { color: var(--ink-3); font-weight: 400; }
+    .proto-nav a { color: var(--ink-3); font-size: 13px; text-decoration: none; transition: color 0.2s; }
+    .proto-nav a:hover { color: var(--ink); }
+
+    .proto-hero {
+      min-height: 70vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 120px var(--gutter) 60px;
+    }
+    .proto-hero .tag {
+      font-family: var(--ff-mono); font-size: 12px; color: var(--accent);
+      border: 1px solid rgba(245,166,35,0.3); padding: 4px 14px; border-radius: 100px;
+      margin-bottom: 24px; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .proto-hero h1 {
+      font-family: var(--ff-serif-cn); font-size: clamp(32px, 5vw, 56px);
+      font-weight: 700; line-height: 1.3; max-width: 700px; margin-bottom: 20px;
+    }
+    .proto-hero h1 em { font-style: normal; color: var(--accent); }
+    .proto-hero p {
+      font-size: 16px; color: var(--ink-3); max-width: 520px; line-height: 1.8;
+    }
+
+    /* ── Flow Demo ── */
+    .demo-section {
+      max-width: 720px; margin: 0 auto; padding: 0 var(--gutter) 80px;
+    }
+    .demo-section h2 {
+      font-family: var(--ff-mono); font-size: 13px; color: var(--ink-3);
+      letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 32px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .demo-section h2::after {
+      content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.06);
+    }
+
+    /* Steps indicator */
+    .steps-bar {
+      display: flex; align-items: center; gap: 0; margin-bottom: 40px;
+    }
+    .step-item {
+      display: flex; align-items: center; gap: 8px;
+      font-family: var(--ff-mono); font-size: 12px; color: var(--ink-3);
+      transition: color 0.3s;
+    }
+    .step-item.active { color: var(--accent); }
+    .step-item.done { color: var(--success); }
+    .step-dot {
+      width: 28px; height: 28px; border-radius: 50%;
+      border: 1.5px solid var(--ink-3); display: flex; align-items: center; justify-content: center;
+      font-size: 11px; transition: all 0.3s;
+    }
+    .step-item.active .step-dot { border-color: var(--accent); background: rgba(245,166,35,0.1); }
+    .step-item.done .step-dot { border-color: var(--success); background: rgba(45,212,168,0.1); }
+    .step-line { flex: 1; height: 1px; background: rgba(255,255,255,0.08); margin: 0 4px; }
+
+    /* Search box */
+    .search-box {
+      position: relative; margin-bottom: 24px;
+    }
+    .search-box input {
+      width: 100%; padding: 16px 120px 16px 20px;
+      background: var(--bg-input); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius); color: var(--ink); font-size: 15px;
+      font-family: var(--ff-sans); outline: none; transition: border-color 0.2s;
+    }
+    .search-box input:focus { border-color: rgba(245,166,35,0.4); }
+    .search-box input::placeholder { color: var(--ink-3); }
+    .search-box button {
+      position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+      padding: 10px 24px; background: var(--accent); color: var(--bg);
+      border: none; border-radius: 6px; font-family: var(--ff-mono);
+      font-size: 13px; font-weight: 600; cursor: pointer; transition: opacity 0.2s;
+    }
+    .search-box button:hover { opacity: 0.85; }
+
+    /* Results */
+    .result-panel {
+      background: var(--bg-card); border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius); padding: 24px; margin-bottom: 16px;
+      transition: border-color 0.2s;
+    }
+    .result-panel:hover { border-color: rgba(245,166,35,0.15); }
+    .result-panel .result-header {
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;
+    }
+    .result-panel .result-name {
+      font-family: var(--ff-mono); font-size: 16px; font-weight: 600; color: var(--ink);
+    }
+    .result-panel .result-badge {
+      font-family: var(--ff-mono); font-size: 11px; padding: 3px 10px;
+      border-radius: 100px; letter-spacing: 0.05em;
+    }
+    .badge-free { background: rgba(45,212,168,0.1); color: var(--success); border: 1px solid rgba(45,212,168,0.2); }
+    .badge-upstream { background: rgba(245,166,35,0.1); color: var(--accent); border: 1px solid rgba(245,166,35,0.2); }
+    .result-panel .result-desc {
+      font-size: 14px; color: var(--ink-2); margin-bottom: 12px;
+    }
+    .result-panel .result-meta {
+      font-family: var(--ff-mono); font-size: 12px; color: var(--ink-3);
+      display: flex; gap: 16px;
+    }
+    .result-panel .result-actions {
+      margin-top: 16px; display: flex; gap: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 10px 20px; border-radius: 6px; font-family: var(--ff-mono);
+      font-size: 13px; font-weight: 500; cursor: pointer; border: none;
+      transition: all 0.2s; text-decoration: none;
+    }
+    .btn-primary { background: var(--accent); color: var(--bg); }
+    .btn-primary:hover { opacity: 0.85; }
+    .btn-outline { background: transparent; color: var(--ink-2); border: 1px solid rgba(255,255,255,0.12); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-success { background: var(--success); color: var(--bg); }
+    .btn-success:hover { opacity: 0.85; }
+
+    /* Loading */
+    .loading-bar {
+      display: none; align-items: center; gap: 12px; padding: 20px;
+      background: var(--bg-card); border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius); margin-bottom: 16px;
+    }
+    .loading-bar.show { display: flex; }
+    .loading-spinner {
+      width: 20px; height: 20px; border: 2px solid rgba(245,166,35,0.2);
+      border-top-color: var(--accent); border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-bar span { font-family: var(--ff-mono); font-size: 13px; color: var(--ink-3); }
+
+    /* Hidden */
+    .hidden { display: none !important; }
+
+    /* Footer */
+    .proto-footer {
+      text-align: center; padding: 40px var(--gutter);
+      font-family: var(--ff-mono); font-size: 12px; color: var(--ink-3);
+      border-top: 1px solid rgba(255,255,255,0.04);
+    }
+
+    /* ── Particles canvas ── */
+    #particles-bg {
+      position: fixed; inset: 0; z-index: -1;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="particles-bg"></canvas>
+
+<!-- Nav -->
+<nav class="proto-nav">
+  <div class="logo">SKILL<span>/CONCIERGE</span></div>
+  <div style="display:flex;gap:20px;">
+    <a href="skills.html">Skill 库</a>
+    <a href="index.html">首页</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="proto-hero">
+  <div class="tag">Open Skill Search</div>
+  <h1>库内找不到？<br><em>全网帮你搜</em></h1>
+  <p>描述你的需求，AI 从全球 Skill 生态中找到上游项目。<br>查看源码，一键复制安装命令。</p>
+</section>
+
+<!-- Interactive Demo -->
+<section class="demo-section">
+  <h2>▸ 流程演示</h2>
+
+  <!-- Steps -->
+  <div class="steps-bar">
+    <div class="step-item active" id="step-1">
+      <div class="step-dot">1</div>
+      <span>描述需求</span>
+    </div>
+    <div class="step-line"></div>
+    <div class="step-item" id="step-2">
+      <div class="step-dot">2</div>
+      <span>库内检索</span>
+    </div>
+    <div class="step-line"></div>
+    <div class="step-item" id="step-3">
+      <div class="step-dot">3</div>
+      <span>全网检索</span>
+    </div>
+    <div class="step-line"></div>
+    <div class="step-item" id="step-4">
+      <div class="step-dot">4</div>
+      <span>官方安装</span>
+    </div>
+  </div>
+
+  <!-- Search -->
+  <div class="search-box">
+    <input type="text" id="query-input" placeholder="描述你的需求，例如：我想做一个数据库管理工具" />
+    <button id="search-btn" onclick="startSearch()">搜索 Skill</button>
+  </div>
+
+  <!-- Loading -->
+  <div class="loading-bar" id="loading">
+    <div class="loading-spinner"></div>
+    <span id="loading-text">正在检索 Skill 库...</span>
+  </div>
+
+  <!-- Free results -->
+  <div id="free-results" class="hidden"></div>
+
+  <!-- Full-network results -->
+  <div id="network-results" class="hidden">
+    <div style="margin-bottom:12px;">
+      <span class="result-badge badge-upstream">UPSTREAM</span>
+      <span style="font-family:var(--ff-mono);font-size:12px;color:var(--ink-3);margin-left:8px;">GitHub 公开仓库检索结果</span>
+    </div>
+    <div id="network-list"></div>
+  </div>
+</section>
+
+<footer class="proto-footer">
+  Skill Concierge — Open-source prototype · 2026
+</footer>
+
+<script>
+// ── Glow cursor ball (from shared.js) ──
+(function() {
+  if ('ontouchstart' in window) return;
+  const c = { core: '#F5A623', glow: 'rgba(245,166,35,' };
+  const ball = document.createElement('div');
+  ball.className = 'cursor-ball';
+  ball.style.background = 'radial-gradient(circle, ' + c.core + '99 0%, ' + c.glow + '0.15) 50%, transparent 70%)';
+  ball.style.boxShadow = '0 0 20px ' + c.glow + '0.4), 0 0 40px ' + c.glow + '0.15)';
+  document.body.appendChild(ball);
+  let mx = -100, my = -100, bx = -100, by = -100;
+  document.addEventListener('mousemove', function(e) { mx = e.clientX; my = e.clientY; });
+  var hoverEls = 'a, button, .btn, .result-panel, .search-box input';
+  document.addEventListener('mouseover', function(e) { if (e.target.closest(hoverEls)) ball.classList.add('hover'); });
+  document.addEventListener('mouseout', function(e) { if (e.target.closest(hoverEls)) ball.classList.remove('hover'); });
+  document.querySelectorAll('h1, h2, h3').forEach(function(h) {
+    h.style.transition = 'color 0.3s ease';
+    h.addEventListener('mouseenter', function() { h.style.color = c.core; });
+    h.addEventListener('mouseleave', function() { h.style.color = ''; });
+  });
+  function tick() { bx += (mx - bx) * 0.15; by += (my - by) * 0.15; ball.style.left = bx + 'px'; ball.style.top = by + 'px'; requestAnimationFrame(tick); }
+  tick();
+})();
+</script>
+<script>
+// ── State ──
+let currentStep = 1;
+
+// ── API Base ──
+const API_BASE = location.hostname === 'localhost' || location.hostname === '127.0.0.1'
+  ? location.origin
+  : 'https://claude-code-intro-zeta.vercel.app';
+
+// ── Step management ──
+function setStep(n) {
+  currentStep = n;
+  for (let i = 1; i <= 4; i++) {
+    const el = document.getElementById('step-' + i);
+    el.className = 'step-item' + (i < n ? ' done' : i === n ? ' active' : '');
+  }
+}
+
+// ── Local fallback (API 挂了时兜底) ──
+const LOCAL_SKILLS = [
+  { id:'pptx', name:'pptx', repo:'anthropics/skills', path:'skills/pptx', desc:'创建编辑PPT演示文稿', keywords:['ppt','pptx','演示','幻灯片','做PPT'] },
+  { id:'docx', name:'docx', repo:'anthropics/skills', path:'skills/docx', desc:'创建编辑Word文档 写作', keywords:['word','docx','文档','写作','报告'] },
+  { id:'xlsx', name:'xlsx', repo:'anthropics/skills', path:'skills/xlsx', desc:'处理Excel表格 数据分析', keywords:['excel','表格','xlsx','数据处理','电子表格'] },
+  { id:'pdf', name:'pdf', repo:'anthropics/skills', path:'skills/pdf', desc:'PDF文件处理 读取提取', keywords:['pdf','提取','文档','阅读','ocr'] },
+  { id:'frontend-design', name:'frontend-design', repo:'anthropics/skills', path:'skills/frontend-design', desc:'前端设计 组件化 UI界面', keywords:['前端','设计','ui','界面','网页','css'] },
+  { id:'react-best-practices', name:'react-best-practices', repo:'vercel-labs/agent-skills', path:'skills/react-best-practices', desc:'React最佳实践 性能优化', keywords:['react','前端','javascript','组件','next'] },
+  { id:'docker-expert', name:'docker-expert', repo:'sickn33/antigravity-awesome-skills', path:'skills/docker-expert', desc:'Docker专家 容器编排', keywords:['docker','容器','部署','运维','镜像'] },
+  { id:'azure-deploy', name:'azure-deploy', repo:'microsoft/azure-skills', path:'skills/azure-deploy', desc:'Azure云部署 微软云', keywords:['azure','微软云','部署','云服务','云计算'] },
+  { id:'code-review-excellence', name:'code-review-excellence', repo:'sickn33/antigravity-awesome-skills', path:'skills/code-review-excellence', desc:'代码审查 代码质量', keywords:['代码审查','review','质量','cr'] },
+  { id:'webapp-testing', name:'webapp-testing', repo:'anthropics/skills', path:'skills/webapp-testing', desc:'Web应用测试 E2E 单元测试', keywords:['测试','test','jest','e2e','单元测试'] },
+  { id:'claude-api', name:'claude-api', repo:'anthropics/skills', path:'skills/claude-api', desc:'Claude API开发 SDK调用', keywords:['claude','api','sdk','大模型','接口'] },
+  { id:'web-design-guidelines', name:'web-design-guidelines', repo:'vercel-labs/agent-skills', path:'skills/web-design-guidelines', desc:'网页设计指南 无障碍', keywords:['设计','ui','ux','网页','界面','交互'] },
+];
+function localMatch(q) {
+  const lq = q.toLowerCase();
+  let best = null, bestScore = 0;
+  for (const sk of LOCAL_SKILLS) {
+    let score = 0;
+    if (lq.includes(sk.id) || sk.id.includes(lq)) score += 3;
+    for (const kw of sk.keywords) {
+      if (lq.includes(kw)) score += 2;
+      for (const ch of kw) { if (lq.includes(ch)) score += 0.5; }
+    }
+    if (score > bestScore) { bestScore = score; best = sk; }
+  }
+  return bestScore >= 2 ? best : null;
+}
+
+// ── Search ──
+async function startSearch() {
+  const query = document.getElementById('query-input').value.trim();
+  if (!query) return;
+
+  setStep(2);
+  showLoading('正在检索 Skill 库...');
+  hide('free-results');
+  hide('network-results');
+
+  try {
+    const res = await fetch(API_BASE + '/api/concierge', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ query }),
+    });
+    const data = await res.json();
+    hideLoading();
+
+    if (data.installCmd) {
+      // 库内找到了匹配
+      showFreeResult(data);
+    } else {
+      await doFullSearch();
+    }
+  } catch (err) {
+    hideLoading();
+    // API 挂了 → 先试本地降级，没有再查 GitHub 公开仓库
+    const local = localMatch(query);
+    if (local) {
+      showFreeResult({
+        name: local.name,
+        desc: local.desc,
+        skill: local.id,
+        sourceUrl: 'https://github.com/' + local.repo + '/tree/main/' + local.path,
+        installCmd: 'npx skills add ' + local.repo + ' --skill ' + local.id,
+        note: '本地匹配；安装前请查看上游许可证',
+      });
+    } else {
+      await doFullSearch();
+    }
+  }
+}
+
+function showFreeResult(data) {
+  const el = document.getElementById('free-results');
+  const command = encodeURIComponent(data.installCmd || '');
+  el.innerHTML = `
+    <div class="result-panel">
+      <div class="result-header">
+        <span class="result-name">${escapeHtml(data.name || data.skill)}</span>
+        <span class="result-badge badge-free">库内匹配</span>
+      </div>
+      <div class="result-desc">${escapeHtml(data.desc || '')}</div>
+      <div class="result-meta">
+        <span>来源: ${escapeHtml(data.skill)}</span>
+        ${data.note ? '<span>' + escapeHtml(data.note) + '</span>' : ''}
+      </div>
+      <div class="result-actions">
+        ${data.installCmd ? '<button class="btn btn-primary" onclick="copyEncoded(\'' + command + '\')">复制安装命令</button>' : ''}
+        ${data.sourceUrl ? '<a class="btn btn-outline" href="' + escapeHtml(data.sourceUrl) + '" target="_blank" rel="noopener">查看上游</a>' : ''}
+      </div>
+    </div>
+  `;
+  show('free-results');
+}
+
+// ── Full-network search ──
+async function doFullSearch() {
+  setStep(3);
+  showLoading('正在检索 GitHub 公开仓库...');
+  const query = document.getElementById('query-input').value.trim();
+
+  try {
+    const res = await fetch(API_BASE + '/api/search', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ query }),
+    });
+    const data = await res.json();
+    hideLoading();
+
+    if (data.results && data.results.length > 0) {
+      showNetworkResults(data.results);
+    } else {
+      showNetworkEmpty();
+    }
+  } catch (err) {
+    hideLoading();
+    showNetworkEmpty();
+  }
+}
+
+function showNetworkResults(results) {
+  const list = document.getElementById('network-list');
+  list.innerHTML = results.map(r => {
+    const command = r.installCmd ? encodeURIComponent(r.installCmd) : '';
+    const sourceUrl = r.sourceUrl || r.html_url;
+    return `
+      <div class="result-panel">
+        <div class="result-header">
+          <span class="result-name">${escapeHtml(r.name || r.id)}</span>
+          <span class="result-badge badge-upstream">${r.resultType === 'skill' ? 'Skill' : '仓库'}</span>
+        </div>
+        <div class="result-desc">${escapeHtml(r.desc || '来自 ' + r.repo)}</div>
+        <div class="result-meta">
+          <span>仓库: ${escapeHtml(r.repo)}</span>
+          ${r.stars ? '<span>★ ' + Number(r.stars) + '</span>' : ''}
+        </div>
+        <div class="result-actions">
+          ${command ? `<button class="btn btn-primary" onclick="copyEncoded('${command}')">复制安装命令</button>` : ''}
+          ${sourceUrl ? `<a class="btn btn-outline" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener">查看上游</a>` : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
+  show('network-results');
+}
+
+function showNetworkEmpty() {
+  const list = document.getElementById('network-list');
+  list.innerHTML = `
+    <div class="result-panel" style="text-align:center;padding:40px;">
+      <div style="font-size:16px;color:var(--ink-3);margin-bottom:8px;">暂未找到匹配的 Skill</div>
+      <div style="font-size:13px;color:var(--ink-3);">请尝试其他关键词描述你的需求</div>
+    </div>
+  `;
+  show('network-results');
+}
+
+// ── Helpers ──
+function show(id) { document.getElementById(id).classList.remove('hidden'); }
+function hide(id) { document.getElementById(id).classList.add('hidden'); }
+
+function showLoading(text) {
+  document.getElementById('loading-text').textContent = text;
+  document.getElementById('loading').classList.add('show');
+}
+function hideLoading() {
+  document.getElementById('loading').classList.remove('show');
+}
+
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  })[char]);
+}
+
+function copyEncoded(encoded) {
+  setStep(4);
+  copyCmd(decodeURIComponent(encoded));
+}
+
+function copyCmd(cmd) {
+  navigator.clipboard.writeText(cmd).then(() => {
+    alert('已复制: ' + cmd);
+  });
+}
+
+// Enter key
+document.getElementById('query-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') startSearch();
+});
+
+// ── Minimal particles ──
+(function() {
+  const canvas = document.getElementById('particles-bg');
+  const ctx = canvas.getContext('2d');
+  let w, h, particles = [];
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  for (let i = 0; i < 80; i++) {
+    particles.push({
+      x: Math.random() * w, y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3,
+      r: Math.random() * 1.5 + 0.5,
+      a: Math.random() * 0.3 + 0.1,
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    for (const p of particles) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0) p.x = w; if (p.x > w) p.x = 0;
+      if (p.y < 0) p.y = h; if (p.y > h) p.y = 0;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(245,166,35,' + p.a + ')';
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>

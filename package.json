@@ -1,0 +1,11 @@
+{
+  "name": "claude-code-intro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chinese beginner guide and upstream Agent Skill index",
+  "license": "MIT",
+  "scripts": {
+    "check": "node scripts/check-repo.mjs",
+    "test": "node --test"
+  }
+}

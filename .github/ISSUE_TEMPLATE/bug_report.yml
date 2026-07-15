@@ -1,0 +1,46 @@
+name: Bug report
+description: 报告可复现的页面、文档或 API 问题
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 问题描述
+      description: 实际发生了什么？
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开……
+        2. 点击……
+        3. 看到……
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期结果
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 环境
+      description: 页面 URL、操作系统、浏览器或 Node.js 版本
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 证据
+      description: 可脱敏的截图、日志或错误信息
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: 安全确认
+      options:
+        - label: 我没有在公开内容中粘贴密钥、令牌或个人信息
+          required: true

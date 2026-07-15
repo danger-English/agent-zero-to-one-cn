@@ -1,0 +1,10 @@
+.vercel
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+__pycache__/
+*.py[cod]
+.claude/settings.local.json
+coverage/

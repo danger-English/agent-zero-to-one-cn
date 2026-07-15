@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>为什么要用 Claude Code</title>
+<meta name="description" content="面向中文初学者的 Claude Code 入门、个人实践案例与上游 Agent Skill 导航。">
+<meta property="og:title" content="为什么要用 Claude Code">
+<meta property="og:description" content="Claude Code 入门、个人实践案例与上游 Agent Skill 导航。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>▸</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@200;300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1.0.0">
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo">claude code</a>
+  <div class="nav-links">
+    <a href="index.html" class="active">为什么用</a>
+    <a href="install.html">怎么安装</a>
+    <a href="usage.html">怎么用好</a>
+    <a href="skills.html">Skills</a>
+    <a href="experience.html">实战经验</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">// 从自然语言需求开始，用验证结果收尾</p>
+    <h1><span class="decode" data-decode-hero data-decode-delay="1200" data-text="从一句话，到可验证的原型。">从一句话，到可验证的原型。</span></h1>
+    <p class="hero-sub">
+      Claude Code 是一款可在终端中读取项目、修改文件和运行命令的 AI Coding Agent。<br>
+      清晰描述目标，审查它的操作，再用测试验证结果。
+    </p>
+    <div class="hero-rule"></div>
+    <div class="btn-group" style="opacity:0;animation:fadeUp 0.6s 1.2s var(--ease-out) forwards;">
+      <a href="install.html" class="btn btn-primary">→ 开始安装</a>
+      <a href="usage.html" class="btn btn-secondary">怎么用好</a>
+    </div>
+
+    <!-- Terminal Simulation -->
+    <div class="hero-terminal">
+      <div class="terminal">
+        <div class="terminal-bar">
+          <div class="terminal-dot r"></div>
+          <div class="terminal-dot y"></div>
+          <div class="terminal-dot g"></div>
+          <span class="terminal-bar-title">claude-code — ~/my-project</span>
+        </div>
+        <div class="terminal-body" id="term-hero">
+          <!-- Lines injected by JS -->
+        </div>
+      </div>
+
+      <!-- Product Preview — appears after terminal finishes -->
+      <div class="term-result" id="term-result">
+        <div class="term-result-arrow"></div>
+        <div class="term-result-phone">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="app-bar">
+              <span class="app-bar-title">WordFlow</span>
+              <span class="app-bar-streak">🔥 7天</span>
+            </div>
+            <div class="flashcard-scene">
+              <div class="flashcard">
+                <div class="flashcard-front">
+                  <div class="flashcard-word">ephemeral</div>
+                  <div class="flashcard-phonetic">/ɪˈfem.ər.əl/</div>
+                  <div class="flashcard-hint">adj. 短暂的，转瞬即逝的</div>
+                </div>
+              </div>
+            </div>
+            <div class="review-bar">
+              <div class="review-dot done"></div>
+              <div class="review-dot done"></div>
+              <div class="review-dot active"></div>
+              <div class="review-dot"></div>
+              <div class="review-dot"></div>
+              <div class="review-dot"></div>
+              <div class="review-dot"></div>
+              <div class="review-dot"></div>
+            </div>
+            <div class="app-actions">
+              <button class="app-btn btn-hard">不认识</button>
+              <button class="app-btn btn-ok">模糊</button>
+              <button class="app-btn btn-easy">认识</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">SCROLL</div>
+</section>
+
+<!-- ============ SHOWCASE ============ -->
+<section class="showcase">
+
+  <div class="showcase-item">
+    <div class="showcase-inner reveal">
+      <div class="showcase-text">
+        <div class="showcase-tag">// case_01</div>
+        <h2 class="showcase-title">从描述到网页原型</h2>
+        <p class="showcase-desc">这个个人案例从自然语言需求开始，经生成、预览和人工迭代，得到可浏览的静态网页。</p>
+        <div class="showcase-prompt">给我做一个关于中文语法特点的文章网页</div>
+      </div>
+      <div class="showcase-terminal-wrap">
+        <div class="showcase-terminal">
+          <div class="terminal-bar">
+            <div class="terminal-dot r"></div>
+            <div class="terminal-dot y"></div>
+            <div class="terminal-dot g"></div>
+            <span class="terminal-bar-title">~/chinese-grammar — Claude Code</span>
+          </div>
+          <div class="terminal-body">
+            <div class="showcase-cmd">帮我做一个关于中文语法特点的文章网页</div>
+          </div>
+          <div class="terminal-status">✓ index.html created</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="showcase-item">
+    <div class="showcase-inner reveal">
+      <div class="showcase-text">
+        <div class="showcase-tag">// case_02</div>
+        <h2 class="showcase-title">从想法到交互原型</h2>
+        <p class="showcase-desc">Agent 可以协助梳理需求、实现界面和排查问题；产品判断与最终验收仍由人负责。</p>
+        <div class="showcase-prompt">我想做一个帮助别人养成习惯的小程序</div>
+      </div>
+      <div class="showcase-terminal-wrap">
+        <div class="showcase-terminal">
+          <div class="terminal-bar">
+            <div class="terminal-dot r"></div>
+            <div class="terminal-dot y"></div>
+            <div class="terminal-dot g"></div>
+            <span class="terminal-bar-title">~/habit-tracker — Claude Code</span>
+          </div>
+          <div class="terminal-body">
+            <div class="showcase-cmd">我想做一个帮助别人养成习惯的小程序</div>
+          </div>
+          <div class="terminal-status">✓ prototype reviewed locally</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="showcase-item">
+    <div class="showcase-inner reveal">
+      <div class="showcase-text">
+        <div class="showcase-tag">// case_03</div>
+        <h2 class="showcase-title">从故事设想到游戏 Demo</h2>
+        <p class="showcase-desc">复杂创意适合先做小型 Demo，再逐步验证交互、素材权利和运行质量。</p>
+        <div class="showcase-prompt">帮我做一个校园题材的 Galgame 视觉小说</div>
+      </div>
+      <div class="showcase-terminal-wrap">
+        <div class="showcase-terminal">
+          <div class="terminal-bar">
+            <div class="terminal-dot r"></div>
+            <div class="terminal-dot y"></div>
+            <div class="terminal-dot g"></div>
+            <span class="terminal-bar-title">~/galgame-vn — Claude Code</span>
+          </div>
+          <div class="terminal-body">
+            <div class="showcase-cmd">帮我做一个校园题材的 Galgame 视觉小说</div>
+          </div>
+          <div class="terminal-status">✓ demo rendered and reviewed</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid reveal">
+      <div class="stat-item">
+        <div class="stat-num" data-count="6">0</div>
+        <div class="stat-label">个公开页面</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" data-count="2">0</div>
+        <div class="stat-label">个轻量 API</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" data-count="12">0</div>
+        <div class="stat-label">个上游 Skill 条目</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" data-static="MIT">MIT</div>
+        <div class="stat-label">原创代码许可证</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-hd reveal">
+      <div class="section-tag">Why Claude Code</div>
+      <h2 class="section-title">为什么是 Claude Code？</h2>
+      <p class="section-desc">这个项目记录作者选择它完成个人原型的原因，也明确工具的边界。</p>
+    </div>
+    <div class="grid-3 reveal">
+      <div class="card">
+        <h3>面向项目的 Agent 工作流</h3>
+        <p>它可以在授权范围内读取项目、编辑文件和运行命令，适合把需求、实现与验证串成一条工作流。</p>
+      </div>
+      <div class="card">
+        <h3>可选的多模型实验</h3>
+        <p>官方 Claude 访问是默认路径；CC Switch 等社区工具还可管理 GPT、GLM 等第三方服务配置。使用前需核对兼容性、地区、费用和各方条款。</p>
+      </div>
+      <div class="card">
+        <h3>不只是写代码</h3>
+        <p>网页、工具和自动化脚本等任务都可以从小型原型开始；结果质量取决于上下文、权限控制、人工审查和测试。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUOTE ============ -->
+<section class="section" style="background:var(--bg-alt);">
+  <div class="container">
+    <div class="reveal">
+      <div class="quote-block">
+        <blockquote>Agent 生成的是候选实现。能否交付，要看你是否把目标、边界和验证标准写清楚。</blockquote>
+        <p class="quote-author">— 本项目维护原则</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="section">
+  <div class="container">
+    <div class="reveal" style="text-align:center;">
+      <div class="section-tag">Start Now</div>
+      <h2 class="section-title"><span class="decode" data-text="现在，去做。">现在，去做。</span></h2>
+      <p class="section-desc" style="margin-bottom:36px;">从一个可回退的小项目开始，保留默认权限确认，并亲自检查每次改动。</p>
+      <div class="btn-group">
+        <a href="install.html" class="btn btn-primary">→ 开始安装</a>
+        <a href="usage.html" class="btn btn-secondary">怎么用好</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-mark">Made with Claude Code</div>
+  <p class="footer-line">by 小满 · 2026</p>
+  <p class="footer-line en">This page was made by Claude Code — and so can yours.</p>
+</footer>
+
+<script defer src="three.min.js"></script>
+<script defer src="particles.js"></script>
+<script src="shared.js"></script>
+<script>
+// Hero terminal simulation
+(function(){
+  const box = document.getElementById('term-hero');
+  if (!box) return;
+
+  const lines = [
+    { type: 'prompt', text: 'claude' },
+    { type: 'think', text: '' },
+    { type: 'dim', text: '  ╭──────────────────────────────────────╮' },
+    { type: 'dim', text: '  │  Claude Code v2.1 — ready            │' },
+    { type: 'dim', text: '  ╰──────────────────────────────────────╯' },
+    { type: 'blank' },
+    { type: 'prompt', text: '帮我做一个背单词小程序，要有艾宾浩斯复习曲线' },
+    { type: 'think', text: '' },
+    { type: 'think', text: '  ⟳  analyzing requirements...' },
+    { type: 'file', text: '  ✓  created src/App.tsx' },
+    { type: 'file', text: '  ✓  created src/components/FlashCard.tsx' },
+    { type: 'file', text: '  ✓  created src/utils/spacedRepetition.ts' },
+    { type: 'file', text: '  ✓  created src/styles/global.css' },
+    { type: 'blank' },
+    { type: 'success', text: '  Done — 4 files created, project ready.' },
+  ];
+
+  let i = 0;
+  function addLine() {
+    if (i >= lines.length) return;
+    const l = lines[i];
+    const el = document.createElement('div');
+    el.className = 't-line';
+
+    if (l.type === 'blank') {
+      el.innerHTML = '&nbsp;';
+    } else if (l.type === 'prompt') {
+      el.innerHTML = '<span class="t-prompt"></span>' + l.text;
+    } else if (l.type === 'think') {
+      el.innerHTML = '<span class="t-think">' + l.text + '</span>';
+    } else if (l.type === 'file') {
+      el.innerHTML = '<span class="t-file">' + l.text + '</span>';
+    } else if (l.type === 'success') {
+      el.innerHTML = '<span class="t-success">' + l.text + '</span>';
+    } else {
+      el.innerHTML = '<span class="t-dim">' + l.text + '</span>';
+    }
+
+    box.appendChild(el);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => el.classList.add('show'));
+    });
+
+    i++;
+    const delay = l.type === 'prompt' ? 1200
+                : l.type === 'think' ? 800
+                : l.type === 'blank' ? 100
+                : l.type === 'success' ? 600
+                : 180;
+    setTimeout(addLine, delay);
+  }
+
+  setTimeout(addLine, 1800);
+
+  // Reveal product preview after "Done" line appears (~8060ms from page load)
+  const result = document.getElementById('term-result');
+  if (result) setTimeout(() => result.classList.add('show'), 8200);
+})();
+</script>
+</body>
+</html>

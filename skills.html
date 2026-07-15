@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skills — 给你的 Agent 装上超能力</title>
+<meta name="description" content="Skill 是什么？如何核对上游来源并安装常用 Agent Skills？">
+<meta property="og:title" content="Skills — 给你的 Agent 装上超能力">
+<meta property="og:description" content="Skill 是什么？如何用好 Skill？推荐五个核心 Skill。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>▸</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@200;300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1.0.0">
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo">claude code</a>
+  <div class="nav-links">
+    <a href="index.html">为什么用</a>
+    <a href="install.html">怎么安装</a>
+    <a href="usage.html">怎么用好</a>
+    <a href="skills.html" class="active">Skills</a>
+    <a href="experience.html">实战经验</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero" style="min-height:100vh;">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">// skills</p>
+    <h1 style="min-height:90px;">
+      <span class="decode" data-decode-hero data-decode-delay="800" data-text="给 Agent 装上超能力">给 Agent 装上超能力</span>
+    </h1>
+    <p class="hero-sub">
+      <span class="decode" data-decode-hero data-decode-delay="2200" data-text="Skill，让 Claude Code 从聪明的实习生，变成全能的工程师。">Skill，让 Claude Code 从聪明的实习生，变成全能的工程师。</span>
+    </p>
+  </div>
+</section>
+
+<!-- ============ WHAT IS SKILL ============ -->
+<section class="section">
+  <div class="container">
+    <div class="reveal" style="max-width:680px;margin:0 auto;">
+      <div class="section-tag">什么是 Skill</div>
+      <h2 class="section-title" style="margin-bottom:28px;"><span class="decode" data-text="给新人一本手册">给新人一本手册</span></h2>
+      <div class="prose">
+        <p>把 Agent 想成刚入职的实习生：很聪明，理解力强，啥都能聊。但你真让他干活，他最大的问题从来不是智商，是<strong style="color:var(--ink);">不熟你家规矩</strong>。</p>
+        <p><strong style="color:var(--ink);">Prompt</strong> 是你站在他旁边，当场口头交代任务。今天让他写一段开头，明天让他改语气。它天然适合一次性的、临场的指令——但你一关对话，它就像你刚说过的话一样，<strong style="color:var(--ink);">没了</strong>。</p>
+        <p><strong style="color:var(--ink);">Skill</strong> 是你给他一本公司的 SOP 手册。不是一张长到让人窒息的 Word，而是一个<strong style="color:var(--ink);">知识库文件夹</strong>——里面可以放规范、脚本、模板、参考资料。Agent 会在需要时自己去翻。</p>
+      </div>
+      <blockquote class="pull-quote" style="margin-top:28px;">Skill 的本质：把你的流程性知识，变成可复用的能力包。随叫随到，稳定发挥。</blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROGRESSIVE DISCLOSURE ============ -->
+<section class="section" style="background:var(--bg-alt);">
+  <div class="container">
+    <div class="reveal" style="max-width:680px;margin:0 auto;">
+      <div class="section-tag">关键设计</div>
+      <h2 class="section-title" style="margin-bottom:28px;"><span class="decode" data-text="渐进式披露">渐进式披露</span></h2>
+      <div class="prose">
+        <p>人的瞬时记忆区太小了，一瞬间只能接受最多 7±2 个信息块。AI 因为受限于 Token，在本质上是一模一样的。</p>
+        <p>所以 Skill 的设计是：<strong style="color:var(--ink);">先放目录，再放章节，最后放附录</strong>。</p>
+        <p>Skill 的元信息先加载一小段，让模型知道"有这么个手册，适用范围是啥"。当它判断这次任务真用得上，再把完整的 SKILL.md 读进上下文。要是还不够，再按需去读你在文件夹里附带的其他文件。</p>
+      </div>
+      <div class="pull-quote" style="margin-top:24px;">
+        <div style="font-family:var(--ff-mono);font-size:12px;font-weight:600;color:var(--accent);margin-bottom:8px;">↳ 为什么这很重要</div>
+        <p style="font-size:inherit;color:inherit;line-height:inherit;margin:0;">在大模型交互中，对话越长，模型越笨。Token 在 Agent 架构设计上寸土寸金。渐进式披露既保证执行准确，又省下大量 Token。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW TO USE ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-hd reveal">
+      <div class="section-tag">安装方法</div>
+      <h2 class="section-title">如何使用 Skill</h2>
+      <p class="section-desc">从上游安装，并在安装前查看对应许可证。</p>
+    </div>
+
+    <div class="grid-2 reveal" style="max-width:800px;margin:0 auto;">
+      <div class="card">
+        <h3>命令安装 <span class="badge-recommended">推荐</span></h3>
+        <p>以 <code>skill-creator</code> 为例，在终端运行：</p>
+        <div class="code-block" style="margin-top:12px;">
+          <code>npx skills add anthropics/skills --skill skill-creator</code>
+        </div>
+        <p class="hint-text" style="margin-top:12px;">命令会直接从项目上游获取最新版本。</p>
+      </div>
+      <div class="card">
+        <h3>查看上游</h3>
+        <p>先查看源码、许可证和最新安装说明：</p>
+        <div class="code-block" style="margin-top:12px;">
+          <code>github.com/anthropics/skills/tree/main/skills/skill-creator</code>
+        </div>
+        <p class="hint-text" style="margin-top:12px;">本站只做导航，不镜像或重新打包第三方 Skill。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RECOMMENDED SKILLS ============ -->
+<section class="section-hd-only" style="padding:clamp(80px,14vw,180px) 0 clamp(40px,6vw,60px);text-align:center;">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">核心推荐</div>
+      <h2 class="section-title">五个必装 Skill</h2>
+      <p class="section-desc">从获取到创造，形成完整闭环。</p>
+      <a href="https://skills.sh/" target="_blank" rel="noopener" style="display:inline-block;margin-top:24px;padding:14px 36px;background:var(--accent);color:#1A1000;font-family:var(--mono);font-weight:600;font-size:15px;border-radius:6px;text-decoration:none;transition:all .2s;">浏览 Skill 上游目录</a>
+      <p class="hint-text" style="margin-top:12px;">安装前请查看每个项目自己的许可证和说明</p>
+    </div>
+  </div>
+</section>
+
+<!-- Skill 1: 眼 — web-access -->
+<section class="skill-showcase" style="background:var(--bg-alt);">
+  <div class="container">
+    <div class="skill-showcase-inner reveal">
+      <div class="skill-showcase-text">
+        <div class="skill-char">眼</div>
+        <div class="skill-showcase-meta">
+          <h2 class="skill-showcase-title">web-access</h2>
+          <p class="skill-showcase-role">给 Claude Code 一双眼睛</p>
+          <p class="skill-showcase-desc">它可以读取网页和上游说明，帮助你核对 Skill 来源与安装步骤；是否安装仍由你决定。</p>
+          <ul class="skill-showcase-list">
+            <li>访问任意网页，获取实时信息</li>
+            <li>通过 CDP 操控浏览器，完成复杂交互</li>
+            <li>核对并执行上游安装步骤</li>
+          </ul>
+        </div>
+      </div>
+      <div class="skill-showcase-terminal-wrap">
+        <div class="showcase-terminal">
+          <div class="terminal-bar">
+            <div class="terminal-dot r"></div>
+            <div class="terminal-dot y"></div>
+            <div class="terminal-dot g"></div>
+            <span class="terminal-bar-title">~/project — Claude Code</span>
+          </div>
+          <div class="terminal-body">
+            <div class="showcase-cmd">npx skills add eze-is/web-access</div>
+            <div class="showcase-terminal-success">
+              <span class="t-success">✓ Skill installed — web-access ready</span>
+            </div>
+          </div>
+        </div>
+        <button class="skill-install-btn" onclick="copyInstall(this, 'npx skills add eze-is/web-access')">复制安装命令</button>
+        <a class="skill-install-btn" href="https://github.com/eze-is/web-access" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block;margin-top:8px;background:var(--ink);color:var(--bg);">查看上游源码</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skill 2: 思 — superpowers -->
+<section class="skill-showcase">
+  <div class="container">
+    <div class="skill-showcase-inner reveal">
+      <div class="skill-showcase-text">
+        <div class="skill-char">思</div>
+        <div class="skill-showcase-meta">
+          <h2 class="skill-showcase-title">superpowers</h2>
+          <p class="skill-showcase-role">让 Claude Code 学会系统性思考</p>
+          <p class="skill-showcase-desc">不只是写代码，而是像资深工程师一样思考。从需求分析到代码实现，全流程专业化。</p>
+          <ul class="skill-showcase-list">
+            <li>Brainstorming：想法 → 完整设计</li>
+            <li>TDD：测试驱动开发，提高改动的可验证性</li>
+            <li>并行 Agent：多任务同时推进</li>
+          </ul>
+        </div>
+      </div>
+      <div class="skill-showcase-terminal-wrap">
+        <div class="showcase-terminal">
+          <div class="terminal-bar">
+            <div class="terminal-dot r"></div>
+            <div class="terminal-dot y"></div>
+            <div class="terminal-dot g"></div>
+            <span class="terminal-bar-title">~/project — Claude Code</span>
+          </div>
+          <div class="terminal-body">
+            <div class="showcase-cmd">npx skills add obra/superpowers</div>
+            <div class="showcase-terminal-success">
+              <span class="t-success">✓ Skill installed — superpowers ready</span>
+            </div>
+          </div>
+        </div>
+        <button class="skill-install-btn" onclick="copyInstall(this, 'npx skills add obra/superpowers')">复制安装命令</button>
+        <a class="skill-install-btn" href="https://github.com/obra/superpowers" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block;margin-top:8px;background:var(--ink);color:var(--bg);">查看上游源码</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skill 3: 美 — frontend-design -->
+<section class="skill-showcase" style="background:var(--bg-alt);">
+  <div class="container">
+    <div class="skill-showcase-inner reveal">
+      <div class="skill-showcase-text">
+        <div class="skill-char">美</div>
+        <div class="skill-showcase-meta">
+          <h2 class="skill-showcase-title">frontend-design</h2>
+          <p class="skill-showcase-role">做出专业级的前端界面</p>
+          <p class="skill-showcase-desc">做产品，界面是第一印象。这个 Skill 让 Claude Code 不只是能写代码，还能做出让人惊艳的界面。</p>
+          <ul class="skill-showcase-list">
+            <li>高质量 UI 设计，避免 AI 审美</li>
+            <li>组件化架构，可维护性强</li>
+            <li>响应式适配，移动端友好</li>
+          </ul>
+        </div>
+      </div>
+      <div class="skill-showcase-terminal-wrap">
+        <div class="showcase-terminal">
+          <div class="terminal-bar">
+            <div class="terminal-dot r"></div>
+            <div class="terminal-dot y"></div>
+            <div class="terminal-dot g"></div>
+            <span class="terminal-bar-title">~/project — Claude Code</span>
+          </div>
+          <div class="terminal-body">
+            <div class="showcase-cmd">npx skills add anthropics/skills --skill frontend-design</div>
+            <div class="showcase-terminal-success">
+              <span class="t-success">✓ Skill installed — frontend-design ready</span>
+            </div>
+          </div>
+        </div>
+        <button class="skill-install-btn" onclick="copyInstall(this, 'npx skills add anthropics/skills --skill frontend-design')">复制安装命令</button>
+        <a class="skill-install-btn" href="https://github.com/anthropics/skills/tree/main/skills/frontend-design" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block;margin-top:8px;background:var(--ink);color:var(--bg);">查看上游源码</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skill 4: 创 — skill-creator -->
+<section class="skill-showcase">
+  <div class="container">
+    <div class="skill-showcase-inner reveal">
+      <div class="skill-showcase-text">
+        <div class="skill-char">创</div>
+        <div class="skill-showcase-meta">
+          <h2 class="skill-showcase-title">skill-creator</h2>
+          <p class="skill-showcase-role">从使用者变成创造者</p>
+          <p class="skill-showcase-desc">当工作流程已经稳定，可以把它整理成 Skill，减少重复说明，并通过版本控制持续改进。</p>
+          <ul class="skill-showcase-list">
+            <li>分析需求，生成 Skill 结构</li>
+            <li>编写 SKILL.md，定义触发条件</li>
+            <li>创建示例和文档</li>
+          </ul>
+        </div>
+      </div>
+      <div class="skill-showcase-terminal-wrap">
+        <div class="showcase-terminal">
+          <div class="terminal-bar">
+            <div class="terminal-dot r"></div>
+            <div class="terminal-dot y"></div>
+            <div class="terminal-dot g"></div>
+            <span class="terminal-bar-title">~/project — Claude Code</span>
+          </div>
+          <div class="terminal-body">
+            <div class="showcase-cmd">npx skills add anthropics/skills --skill skill-creator</div>
+            <div class="showcase-terminal-success">
+              <span class="t-success">✓ Skill installed — skill-creator ready</span>
+            </div>
+          </div>
+        </div>
+        <button class="skill-install-btn" onclick="copyInstall(this, 'npx skills add anthropics/skills --skill skill-creator')">复制安装命令</button>
+        <a class="skill-install-btn" href="https://github.com/anthropics/skills/tree/main/skills/skill-creator" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block;margin-top:8px;background:var(--ink);color:var(--bg);">查看上游源码</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skill 5: 验 — verification-before-completion -->
+<section class="skill-showcase" style="background:var(--bg-alt);">
+  <div class="container">
+    <div class="skill-showcase-inner reveal">
+      <div class="skill-showcase-text">
+        <div class="skill-char">验</div>
+        <div class="skill-showcase-meta">
+          <h2 class="skill-showcase-title">verification-before-completion</h2>
+          <p class="skill-showcase-role">交付前先拿证据验收</p>
+          <p class="skill-showcase-desc">避免“看起来完成了”。在汇报结果前先运行检查，并用真实输出证明任务已经完成。</p>
+          <ul class="skill-showcase-list">
+            <li>先运行验证命令，再报告完成</li>
+            <li>检查输出，而不是依赖主观判断</li>
+            <li>让交付更容易复现和审查</li>
+          </ul>
+        </div>
+      </div>
+      <div class="skill-showcase-terminal-wrap">
+        <div class="showcase-terminal">
+          <div class="terminal-bar">
+            <div class="terminal-dot r"></div>
+            <div class="terminal-dot y"></div>
+            <div class="terminal-dot g"></div>
+            <span class="terminal-bar-title">~/project — Claude Code</span>
+          </div>
+          <div class="terminal-body">
+            <div class="showcase-cmd">npx skills add obra/superpowers --skill verification-before-completion</div>
+            <div class="showcase-terminal-success">
+              <span class="t-success">✓ Skill installed — verification ready</span>
+            </div>
+          </div>
+        </div>
+        <button class="skill-install-btn" onclick="copyInstall(this, 'npx skills add obra/superpowers --skill verification-before-completion')">复制安装命令</button>
+        <a class="skill-install-btn" href="https://github.com/obra/superpowers/tree/master/skills/verification-before-completion" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block;margin-top:8px;background:var(--ink);color:var(--bg);">查看上游源码</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILL LIBRARY (SEARCHABLE) ============ -->
+<section class="section" style="background:var(--bg-alt);">
+  <div class="container">
+    <div class="section-hd reveal">
+      <div class="section-tag">Skill 库</div>
+      <h2 class="section-title">找到你需要的 Skill</h2>
+      <p class="section-desc">从已核对的上游项目中检索；本仓库不保存第三方 Skill 文件。索引核验于 2026-07-15。</p>
+    </div>
+
+    <!-- Search bar -->
+    <div class="reveal" style="max-width:640px;margin:0 auto 28px;">
+      <div class="skill-search-wrap">
+        <span class="skill-search-prompt">&gt;</span>
+        <input type="text" id="skillSearch" class="skill-search-input" placeholder="我不知道叫什么，但我想…" autocomplete="off">
+        <span class="skill-search-count" id="skillCount"></span>
+      </div>
+    </div>
+
+    <!-- Category pills -->
+    <div class="reveal" id="categoryPills" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:700px;margin:0 auto 36px;"></div>
+
+    <!-- Results grid -->
+    <div class="grid-3 reveal" id="skillResults" style="max-width:960px;margin:0 auto;gap:14px;"></div>
+
+    <!-- No results -->
+    <div id="noResults" style="display:none;max-width:600px;margin:32px auto 0;text-align:center;">
+      <p style="font-size:15px;color:var(--ink-2);margin:0 0 6px;">没有找到匹配的 Skill</p>
+      <p class="hint-text" style="margin:0 0 20px;">换个关键词试试，或者让 AI 帮你匹配。</p>
+      <button id="aiMatchBtn" class="btn btn-primary" style="padding:10px 24px;font-size:13px;display:none;">需求匹配</button>
+    </div>
+
+    <!-- AI Match Result -->
+    <div id="aiResult" style="display:none;max-width:600px;margin:24px auto 0;">
+      <div class="card" style="padding:24px;text-align:center;">
+        <p id="aiResultText" style="font-size:14px;color:var(--ink-1);margin:0 0 12px;"></p>
+        <a id="aiResultDownload" class="btn btn-primary" style="display:inline-block;padding:10px 24px;font-size:13px;text-decoration:none;">复制安装命令</a>
+        <a id="aiResultSource" class="btn btn-secondary" style="display:none;padding:10px 24px;font-size:13px;text-decoration:none;margin-left:8px;" target="_blank" rel="noopener">查看上游</a>
+        <p id="aiResultNote" class="hint-text" style="margin-top:8px;display:none;"></p>
+      </div>
+    </div>
+
+    <!-- AI Loading -->
+    <div id="aiLoading" style="display:none;max-width:600px;margin:24px auto 0;text-align:center;">
+      <p style="font-size:14px;color:var(--accent);font-family:var(--ff-mono);">正在匹配…</p>
+    </div>
+
+    <!-- Feedback CTA -->
+    <div class="reveal" style="max-width:800px;margin:40px auto 0;text-align:center;">
+      <div class="card" style="padding:32px;">
+        <p style="font-size:15px;color:var(--ink-1);margin:0 0 8px;">找不到你需要的 Skill？</p>
+        <p class="hint-text" style="margin:0 0 16px;">描述你想要的能力，我帮你核对上游来源和安装方式。</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <input type="text" id="skillRequest" class="skill-search-input" placeholder="例如：帮我把 Markdown 转成 Word 文档" style="max-width:380px;font-size:13px;padding:10px 16px;">
+          <button id="submitRequest" class="btn btn-primary" style="padding:10px 24px;font-size:13px;">提交需求</button>
+          <a href="prototype.html" class="btn btn-outline" style="padding:10px 24px;font-size:13px;border-color:rgba(245,166,35,0.4);color:var(--accent);">全网搜索实验</a>
+        </div>
+        <p id="requestFeedback" class="hint-text" style="margin-top:12px;display:none;"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.skill-search-wrap {
+  display:flex;align-items:center;gap:0;
+  background:var(--bg-input);border:1px solid rgba(255,255,255,0.08);
+  border-radius:8px;padding:0 16px;transition:border-color .2s;
+}
+.skill-search-wrap:focus-within {
+  border-color:var(--accent);box-shadow:0 0 20px var(--accent-glow);
+}
+.skill-search-prompt {
+  font-family:var(--ff-mono);color:var(--accent);font-size:16px;
+  font-weight:600;margin-right:10px;opacity:.7;
+}
+.skill-search-input {
+  flex:1;background:none;border:none;outline:none;
+  font-family:var(--ff-mono);font-size:14px;color:var(--ink);
+  padding:14px 0;letter-spacing:.01em;
+}
+.skill-search-input::placeholder { color:var(--ink-3);opacity:.5; }
+.skill-search-count {
+  font-family:var(--ff-mono);font-size:11px;color:var(--ink-3);
+  white-space:nowrap;min-width:48px;text-align:right;
+}
+.cat-pill {
+  font-family:var(--ff-mono);font-size:12px;padding:6px 14px;
+  border-radius:20px;border:1px solid rgba(255,255,255,0.08);
+  background:var(--bg-card);color:var(--ink-2);cursor:pointer;
+  transition:all .2s;user-select:none;white-space:nowrap;
+}
+.cat-pill:hover,.cat-pill.active {
+  border-color:var(--accent);color:var(--accent);background:var(--accent-bg);
+}
+.skill-result-card {
+  background:var(--bg-card);border:1px solid rgba(255,255,255,0.04);
+  border-radius:var(--radius);padding:22px 20px;transition:all .25s var(--ease-out);
+  display:flex;flex-direction:column;gap:8px;
+}
+.skill-result-card:hover {
+  border-color:rgba(245,166,35,0.12);background:var(--bg-hover);transform:translateY(-2px);
+}
+.skill-result-card .card-cat {
+  font-family:var(--ff-mono);font-size:10px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-3);opacity:.6;
+}
+.skill-result-card .card-name {
+  font-family:var(--ff-mono);font-size:14px;font-weight:600;color:var(--ink);
+  word-break:break-all;
+}
+.skill-result-card .card-desc {
+  font-size:13px;color:var(--ink-2);line-height:1.7;flex:1;
+}
+.skill-result-card .card-footer {
+  display:flex;justify-content:space-between;align-items:center;
+  margin-top:6px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.04);
+}
+.skill-result-card .card-source {
+  font-family:var(--ff-mono);font-size:11px;color:var(--ink-3);
+}
+.skill-result-card .card-actions { display:flex;gap:8px;align-items:center; }
+.skill-result-card .card-action {
+  font-family:var(--ff-mono);font-size:12px;color:var(--accent);
+  text-decoration:none;padding:4px 12px;border:1px solid rgba(245,166,35,0.2);
+  border-radius:4px;transition:all .2s;background:transparent;cursor:pointer;
+}
+.skill-result-card .card-action:hover {
+  background:var(--accent);color:#1A1000;border-color:var(--accent);
+}
+@media(max-width:768px) {
+  .grid-3 { grid-template-columns:1fr !important; }
+  .skill-search-wrap { padding:0 12px; }
+}
+</style>
+
+<!-- ============ SUMMARY ============ -->
+<section class="section">
+  <div class="container">
+    <div class="reveal" style="max-width:680px;margin:0 auto;text-align:center;">
+      <div class="section-tag">总结</div>
+      <h2 class="section-title" style="margin-bottom:28px;line-height:1.25;">
+        Skill 的价值，在于复用。
+      </h2>
+      <div class="prose" style="margin-bottom:36px;">
+        <p>从一个 Skill 开始，感受复用的力量。</p>
+        <p>逐步封装更多工作流程。</p>
+        <p>最终进入自由创造的状态。</p>
+        <p class="pull-quote"><span class="decode" data-text="这就是 Skill 的意义。">这就是 Skill 的意义。</span></p>
+      </div>
+      <div class="btn-group">
+        <a href="usage.html" class="btn btn-primary">← 返回使用指南</a>
+        <a href="install.html" class="btn btn-secondary">回看安装指南</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-mark">Made with Claude Code</div>
+  <p class="footer-line">by 小满 · 2026</p>
+  <p class="footer-line en">This page was made by Claude Code — and so can yours.</p>
+</footer>
+
+<script defer src="three.min.js"></script>
+<script defer src="particles.js"></script>
+<script src="shared.js"></script>
+<script src="skills-data.js"></script>
+<script>
+function copyInstall(btn, cmd) {
+  navigator.clipboard.writeText(cmd).then(() => {
+    const orig = btn.textContent;
+    btn.textContent = '已复制 ✓';
+    btn.style.background = 'var(--term-green)';
+    btn.style.color = '#1A1000';
+    setTimeout(() => {
+      btn.textContent = orig;
+      btn.style.background = '';
+      btn.style.color = '';
+    }, 2000);
+  }).catch(() => {
+    btn.textContent = '复制失败';
+    setTimeout(() => { btn.textContent = '复制安装命令'; }, 2000);
+  });
+}
+
+// ============ Skill Search Engine ============
+(function() {
+  let DATA = null;
+  let activeCategory = 'all';
+
+  const searchInput = document.getElementById('skillSearch');
+  const countEl = document.getElementById('skillCount');
+  const pillsEl = document.getElementById('categoryPills');
+  const resultsEl = document.getElementById('skillResults');
+  const noResultsEl = document.getElementById('noResults');
+  const aiMatchBtn = document.getElementById('aiMatchBtn');
+  const aiResult = document.getElementById('aiResult');
+  const aiLoading = document.getElementById('aiLoading');
+
+  // Load index (from inline data, no fetch needed)
+  if (typeof SKILLS_DATA !== 'undefined') {
+    DATA = SKILLS_DATA;
+    renderPills(DATA.categories);
+    renderResults(DATA.skills);
+    countEl.textContent = DATA.skills.length + ' 个上游条目';
+  } else {
+    resultsEl.innerHTML = '<p style="color:var(--ink-3);font-family:var(--ff-mono);font-size:13px;text-align:center;grid-column:1/-1;">加载 Skill 索引失败，请刷新重试</p>';
+  }
+
+  function renderPills(cats) {
+    pillsEl.innerHTML = cats.map(c =>
+      `<button class="cat-pill${c.id === 'all' ? ' active' : ''}" data-cat="${c.id}">${c.icon} ${c.name}</button>`
+    ).join('');
+    pillsEl.addEventListener('click', e => {
+      const pill = e.target.closest('.cat-pill');
+      if (!pill) return;
+      activeCategory = pill.dataset.cat;
+      pillsEl.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      doSearch();
+    });
+  }
+
+  function renderResults(skills) {
+    // Hide AI result when doing local search
+    document.getElementById('aiResult').style.display = 'none';
+    document.getElementById('aiLoading').style.display = 'none';
+
+    if (skills.length === 0) {
+      resultsEl.innerHTML = '';
+      noResultsEl.style.display = 'block';
+      // Show AI match button if user typed something
+      const q = searchInput.value.trim();
+      aiMatchBtn.style.display = q ? 'inline-block' : 'none';
+      countEl.textContent = '0 结果';
+      return;
+    }
+    noResultsEl.style.display = 'none';
+    countEl.textContent = skills.length + ' 个结果';
+
+    resultsEl.innerHTML = skills.map(s => {
+      const command = encodeURIComponent(s.installCmd);
+      return `
+      <div class="skill-result-card">
+        <div class="card-cat">${s.category}</div>
+        <div class="card-name">${s.name}</div>
+        <div class="card-desc">${s.zhDesc}</div>
+        <div class="card-footer">
+          <span class="card-source">来源：${s.sourceLabel}</span>
+          <span class="card-actions">
+            <button class="card-action" onclick="copyEncodedInstall(this, '${command}')">复制命令</button>
+            <a class="card-action" href="${s.url}" target="_blank" rel="noopener">查看上游</a>
+          </span>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function doSearch() {
+    if (!DATA) return;
+    const q = searchInput.value.trim().toLowerCase();
+    let results = DATA.skills;
+
+    // Category filter
+    if (activeCategory !== 'all') {
+      results = results.filter(s => s.category === activeCategory);
+    }
+
+    // Keyword search
+    if (q) {
+      results = results.filter(s => {
+        const hay = [s.name, s.zhDesc, s.category, ...s.keywords].join(' ').toLowerCase();
+        // Split query into words, all must match
+        const words = q.split(/\s+/);
+        return words.every(w => hay.includes(w));
+      });
+    }
+
+    results = [...results].sort((a, b) => a.name.localeCompare(b.name));
+    renderResults(results);
+  }
+
+  function copyEncodedInstall(btn, encoded) {
+    copyInstall(btn, decodeURIComponent(encoded));
+  }
+  window.copyEncodedInstall = copyEncodedInstall;
+
+  // Debounced search on input
+  let timer;
+  searchInput.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(doSearch, 200);
+  });
+
+  // Enter key triggers immediate search
+  searchInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      clearTimeout(timer);
+      doSearch();
+    }
+  });
+
+  // ── 本地关键词兜底（API 不可用时） ──
+  const LOCAL_SKILLS = [
+    { id: 'pptx', name: 'pptx', desc: '创建编辑PPT演示文稿 幻灯片', keywords: ['ppt','pptx','演示','幻灯片','做PPT'], url: 'https://github.com/anthropics/skills/tree/main/skills/pptx' },
+    { id: 'docx', name: 'docx', desc: '创建编辑Word文档 写作', keywords: ['word','docx','文档','写作','报告'], url: 'https://github.com/anthropics/skills/tree/main/skills/docx' },
+    { id: 'xlsx', name: 'xlsx', desc: '处理Excel表格 数据分析', keywords: ['excel','表格','xlsx','数据处理','电子表格'], url: 'https://github.com/anthropics/skills/tree/main/skills/xlsx' },
+    { id: 'pdf', name: 'pdf', desc: 'PDF文件处理 读取提取', keywords: ['pdf','提取','文档','阅读','ocr'], url: 'https://github.com/anthropics/skills/tree/main/skills/pdf' },
+    { id: 'frontend-design', name: 'frontend-design', desc: '前端设计 组件化 UI界面', keywords: ['前端','设计','ui','界面','网页','css'], url: 'https://github.com/anthropics/skills/tree/main/skills/frontend-design' },
+    { id: 'react-best-practices', name: 'react-best-practices', desc: 'React最佳实践 性能优化', keywords: ['react','前端','javascript','组件','next'], url: 'https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices' },
+    { id: 'docker-expert', name: 'docker-expert', desc: 'Docker专家 容器编排', keywords: ['docker','容器','部署','运维','镜像'], url: 'https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/docker-expert' },
+    { id: 'azure-deploy', name: 'azure-deploy', desc: 'Azure云部署 微软云', keywords: ['azure','微软云','部署','云服务','云计算'], url: 'https://github.com/microsoft/azure-skills/tree/main/skills/azure-deploy' },
+    { id: 'code-review-excellence', name: 'code-review-excellence', desc: '代码审查 代码质量', keywords: ['代码审查','review','质量','cr'], url: 'https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/code-review-excellence' },
+    { id: 'webapp-testing', name: 'webapp-testing', desc: 'Web应用测试 E2E 单元测试', keywords: ['测试','test','jest','e2e','单元测试'], url: 'https://github.com/anthropics/skills/tree/main/skills/webapp-testing' },
+    { id: 'claude-api', name: 'claude-api', desc: 'Claude API开发 SDK调用', keywords: ['claude','api','sdk','大模型','接口'], url: 'https://github.com/anthropics/skills/tree/main/skills/claude-api' },
+    { id: 'web-design-guidelines', name: 'web-design-guidelines', desc: '网页设计指南 无障碍', keywords: ['设计','ui','ux','网页','界面','交互'], url: 'https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines' },
+  ];
+
+  function localMatch(q) {
+    const query = q.toLowerCase();
+    let best = null, bestScore = 0;
+    for (const s of LOCAL_SKILLS) {
+      let score = 0;
+      for (const kw of s.keywords) { if (query.includes(kw)) score += 2; }
+      if (query.includes(s.id)) score += 3;
+      if (score > bestScore) { bestScore = score; best = s; }
+    }
+    return bestScore > 0 ? best : null;
+  }
+
+  function showLocalResult(skill) {
+    aiResult.style.display = 'block';
+    document.getElementById('aiResultText').textContent = '离线匹配：' + skill.name + ' — ' + skill.desc;
+    const dl = document.getElementById('aiResultDownload');
+    const note = document.getElementById('aiResultNote');
+    dl.style.display = 'inline-block';
+    dl.href = skill.url;
+    dl.target = '_blank';
+    dl.rel = 'noopener';
+    dl.textContent = '查看上游来源';
+    dl.removeAttribute('download');
+    dl.onclick = null;
+    document.getElementById('aiResultSource').style.display = 'none';
+    note.textContent = '本地匹配结果；安装前请查看上游许可证';
+    note.style.display = 'block';
+  }
+
+  // Requirement match
+  async function doAiMatch() {
+    const query = searchInput.value.trim();
+    if (!query) return;
+
+    // Show loading
+    noResultsEl.style.display = 'none';
+    aiResult.style.display = 'none';
+    aiLoading.style.display = 'block';
+
+    try {
+      const API_BASE = location.hostname === 'localhost' || location.hostname === '127.0.0.1'
+        ? location.origin
+        : 'https://claude-code-intro-zeta.vercel.app';
+      const resp = await fetch(API_BASE + '/api/concierge', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query }),
+      });
+
+      aiLoading.style.display = 'none';
+
+      if (!resp.ok) {
+        // API 报错 → 静默走本地匹配
+        const local = localMatch(query);
+        if (local) { showLocalResult(local); } else {
+          aiResult.style.display = 'block';
+          document.getElementById('aiResultText').textContent = '没有找到匹配的 Skill，换个描述试试';
+          document.getElementById('aiResultDownload').style.display = 'none';
+          document.getElementById('aiResultSource').style.display = 'none';
+          document.getElementById('aiResultNote').style.display = 'none';
+        }
+        return;
+      }
+
+      const data = await resp.json();
+
+      // Show result
+      aiResult.style.display = 'block';
+      document.getElementById('aiResultText').textContent = '匹配成功：' + data.name + ' — ' + data.desc;
+
+      const dl = document.getElementById('aiResultDownload');
+      const source = document.getElementById('aiResultSource');
+      const note = document.getElementById('aiResultNote');
+
+      if (data.installCmd) {
+        dl.style.display = 'inline-block';
+        dl.textContent = '复制安装命令';
+        dl.href = '#';
+        dl.removeAttribute('target');
+        dl.removeAttribute('download');
+        dl.onclick = (e) => {
+          e.preventDefault();
+          navigator.clipboard.writeText(data.installCmd).then(() => {
+            dl.textContent = '已复制!';
+            setTimeout(() => { dl.textContent = '复制安装命令'; }, 2000);
+          });
+        };
+        if (data.sourceUrl) {
+          source.href = data.sourceUrl;
+          source.style.display = 'inline-block';
+        } else {
+          source.style.display = 'none';
+        }
+      } else {
+        dl.style.display = 'none';
+        source.style.display = 'none';
+      }
+
+      if (data.note) {
+        note.textContent = data.note;
+        note.style.display = 'block';
+      } else {
+        note.style.display = 'none';
+      }
+    } catch (err) {
+      aiLoading.style.display = 'none';
+      aiResult.style.display = 'block';
+      document.getElementById('aiResultText').textContent = '网络错误：' + err.message;
+      document.getElementById('aiResultDownload').style.display = 'none';
+      document.getElementById('aiResultSource').style.display = 'none';
+      document.getElementById('aiResultNote').style.display = 'none';
+    }
+  }
+
+  aiMatchBtn.addEventListener('click', doAiMatch);
+
+  // Submit request
+  document.getElementById('submitRequest').addEventListener('click', () => {
+    const val = document.getElementById('skillRequest').value.trim();
+    if (!val) return;
+    const fb = document.getElementById('requestFeedback');
+    fb.textContent = '已为你生成邮件草稿；请在邮件客户端确认并发送。';
+    fb.style.display = 'block';
+    fb.style.color = 'var(--term-green)';
+    document.getElementById('skillRequest').value = '';
+    // Also copy to clipboard for the user to send
+    const mailBody = encodeURIComponent('我想要一个 Skill，能帮我：' + val);
+    window.open('mailto:3602822098@qq.com?subject=Skill需求&body=' + mailBody);
+  });
+})();
+</script>
+</body>
+</html>
