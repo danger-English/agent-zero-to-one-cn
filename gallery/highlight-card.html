@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="在浏览器本地制作一句重点高亮卡。"><title>重点高亮卡｜作品馆</title>
+  <style>
+    :root{--ink:#191813;--paper:#f4edda;--mark:#e9ff48;--red:#ed5b3d}*{box-sizing:border-box}
+    body{margin:0;min-height:100vh;color:var(--ink);background:var(--paper);font-family:"Noto Serif SC","Songti SC",serif;background-image:linear-gradient(#1918130d 1px,transparent 1px);background-size:100% 28px}
+    a{color:inherit;text-underline-offset:4px}.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.7rem;z-index:3}
+    header,main{width:min(1080px,calc(100% - 32px));margin:auto}header{padding:22px 0;display:flex;justify-content:space-between;font:700 .78rem ui-monospace,monospace}
+    main{margin-top:clamp(24px,6vw,72px);display:grid;grid-template-columns:minmax(260px,.7fr) minmax(0,1.3fr);gap:clamp(30px,7vw,80px);align-items:center}
+    form,.card{border:2px solid;background:#fffdf4;box-shadow:8px 8px 0 var(--ink)}form{padding:26px;transform:rotate(-1deg)}
+    .tag{font:800 .72rem ui-monospace,monospace;letter-spacing:.14em}h1{margin:.4rem 0 1.5rem;font-size:clamp(2.2rem,5vw,4rem);line-height:.9}
+    label{display:block;margin:1rem 0 .4rem;font-weight:800}textarea,input{width:100%;border:2px solid;padding:.8rem;font:inherit;border-radius:0}textarea{min-height:96px;resize:vertical}
+    button{width:100%;margin-top:1rem;border:2px solid;background:var(--red);color:white;padding:.9rem;font:900 .9rem ui-monospace,monospace;box-shadow:4px 4px 0 var(--ink);cursor:pointer}
+    input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:4px solid var(--mark);outline-offset:3px}
+    .stage{min-height:480px;display:grid;place-items:center;padding:18px}.card{width:min(100%,600px);min-height:360px;padding:clamp(28px,6vw,58px);display:flex;flex-direction:column;justify-content:space-between;transform:rotate(1.5deg)}
+    blockquote{margin:0;font-size:clamp(2rem,5vw,4.5rem);line-height:1.12;font-weight:900;letter-spacing:-.055em;overflow-wrap:anywhere}mark{color:inherit;background:linear-gradient(transparent 45%,var(--mark) 45% 92%,transparent 92%)}
+    .foot{border-top:2px solid;padding-top:1rem;display:flex;justify-content:space-between;font:800 .75rem ui-monospace,monospace}.hint{font-size:.8rem;line-height:1.5}
+    @media(max-width:720px){main{grid-template-columns:1fr}.stage{min-height:390px}.card{min-height:310px}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a><header><a href="index.html">← 作品馆</a><span>PROJECT 01 · LOCAL ONLY</span></header>
+  <main id="main" tabindex="-1">
+    <form id="editor"><span class="tag">HIGHLIGHT STUDIO</span><h1>把重点<br>画出来</h1>
+      <label for="sentence">完整句子</label><textarea id="sentence" maxlength="90">先完成一个很小的作品，再理解一个很大的概念。</textarea>
+      <label for="highlight">要高亮的词</label><input id="highlight" maxlength="30" value="很小的作品">
+      <button>更新卡片</button><p class="hint">输入只更新本地预览，不会上传。</p>
+    </form>
+    <section class="stage" aria-label="卡片预览"><article class="card"><blockquote id="preview"></blockquote><div class="foot"><span>AGENT 0→1</span><span id="count"></span></div></article></section>
+  </main>
+  <script>
+    const form=document.querySelector('#editor'),sentence=document.querySelector('#sentence'),highlight=document.querySelector('#highlight'),preview=document.querySelector('#preview'),count=document.querySelector('#count');
+    function render(){const text=sentence.value.trim()||'写下一句你真正想说的话。',focus=highlight.value.trim(),at=focus?text.indexOf(focus):-1;preview.replaceChildren();if(at<0)preview.textContent=text;else{preview.append(text.slice(0,at));const mark=document.createElement('mark');mark.textContent=focus;preview.append(mark,text.slice(at+focus.length))}count.textContent=`${text.length} 字`}
+    form.addEventListener('submit',event=>{event.preventDefault();render()});render();
+  </script>
+</body>
+</html>

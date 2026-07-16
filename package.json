@@ -1,11 +1,12 @@
 {
-  "name": "claude-code-intro",
-  "version": "1.0.0",
+  "name": "agent-zero-to-one-cn",
+  "version": "2.0.0",
   "private": true,
-  "description": "Chinese beginner guide and upstream Agent Skill index",
+  "description": "Chinese Agent 0-to-1 course, project gallery, and upstream Skill index",
   "license": "MIT",
   "scripts": {
     "check": "node scripts/check-repo.mjs",
-    "test": "node --test"
+    "test": "node --test",
+    "build:release": "node scripts/build-release.mjs"
   }
 }

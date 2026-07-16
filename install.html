@@ -3,12 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>怎么安装 Claude Code</title>
-<meta name="description" content="手把手教你通过官方路径安装 Claude Code，并说明可选的第三方多模型配置边界。">
-<meta property="og:title" content="怎么安装 Claude Code">
-<meta property="og:description" content="通过官方路径安装 Claude Code，并了解可选第三方多模型配置的安全边界。">
+<title>选择你的 Agent — Agent 0→1 CN</title>
+<meta name="description" content="Claude Code 与 Codex 平行二选一，沿官方路径完成首次安装和最小测试。">
+<meta property="og:title" content="选择你的 Agent — Agent 0→1 CN">
+<meta property="og:description" content="第一次只选一个工具，先完成能回复、能操作、能验证的最小闭环。">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>▸</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@200;300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -16,260 +15,89 @@
 </head>
 <body>
 
+<a class="skip-link" href="#main">跳到主要内容</a>
 <div class="progress" id="progress"></div>
-
-<nav class="nav">
-  <a href="index.html" class="nav-logo">claude code</a>
+<nav class="nav" aria-label="主导航">
+  <a href="index.html" class="nav-logo">agent 0→1 cn</a>
   <div class="nav-links">
-    <a href="index.html">为什么用</a>
-    <a href="install.html" class="active">怎么安装</a>
-    <a href="usage.html">怎么用好</a>
+    <a href="index.html">首页</a>
+    <a href="learn/" class="active" aria-current="page">学习路线</a>
+    <a href="gallery/">作品馆</a>
     <a href="skills.html">Skills</a>
-    <a href="experience.html">实战经验</a>
+    <a href="prototype.html">GitHub 搜索</a>
   </div>
 </nav>
 
-<!-- ============ HERO ============ -->
-<section class="hero" style="min-height:50vh;">
-  <div class="hero-bg"></div>
-  <div class="hero-content">
-    <p class="hero-eyebrow">// install</p>
-    <h1><span class="decode" data-decode-hero data-decode-delay="800" data-text="安装 Claude Code">安装 Claude Code</span></h1>
-    <p class="hero-sub">跟着步骤走，完成官方安装与登录。<br>支持 Windows 和 macOS；可选多模型配置单独标明第三方边界。</p>
-  </div>
-</section>
-
-<!-- ============ PLATFORM ============ -->
-<section class="section" id="platform">
-  <div class="container">
-    <div class="section-hd reveal">
-      <div class="section-tag">Step 1 / 3</div>
-      <h2 class="section-title">选择你的平台</h2>
-    </div>
-
-    <div class="tab-group reveal">
-      <div class="tabs">
-        <button class="tab active" data-tab="mac">macOS</button>
-        <button class="tab" data-tab="windows">Windows</button>
-      </div>
-
-      <!-- Mac -->
-      <div class="tab-content active" data-content="mac">
-        <div class="steps">
-          <div class="step">
-            <div class="step-num">1</div>
-            <div class="step-body">
-              <h3>打开终端</h3>
-              <p>在应用程序中找到「终端」（Terminal）并打开。这是你和 Claude Code 对话的地方。</p>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-num">2</div>
-            <div class="step-body">
-              <h3>运行官方安装命令</h3>
-              <p>复制 Anthropic 官方文档提供的原生安装命令：</p>
-              <div class="code-block">
-                <button class="copy-btn">Copy</button>
-                <code>curl -fsSL https://claude.ai/install.sh | bash</code>
-              </div>
-              <p class="hint-text">需要 Homebrew、更新或故障排查时，请查看 <a href="https://code.claude.com/docs/en/installation" target="_blank" rel="noopener">Anthropic 官方安装文档</a>。文档核验于 2026-07-15。</p>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-num">3</div>
-            <div class="step-body">
-              <h3>验证安装</h3>
-              <p>输入以下命令，看到版本号就说明安装成功了：</p>
-              <div class="code-block">
-                <button class="copy-btn">Copy</button>
-                <code>claude --version</code>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Windows -->
-      <div class="tab-content" data-content="windows">
-        <div class="steps">
-          <div class="step">
-            <div class="step-num">1</div>
-            <div class="step-body">
-            <h3>打开 PowerShell</h3>
-            <p>从开始菜单打开 PowerShell。Git for Windows 是推荐项，但不是运行原生安装器的前提。</p>
-              <div class="code-block">
-                <button class="copy-btn">Copy</button>
-              <code>Get-Host | Select-Object Version</code>
-              </div>
-            <p class="hint-text">看到版本信息即可继续。</p>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-num">2</div>
-            <div class="step-body">
-              <h3>运行官方安装命令</h3>
-              <p>复制 Anthropic 官方文档提供的 PowerShell 命令：</p>
-              <div class="code-block">
-                <button class="copy-btn">Copy</button>
-                <code>irm https://claude.ai/install.ps1 | iex</code>
-              </div>
-              <p class="hint-text">也可以使用官方列出的 WinGet 方式：<code>winget install Anthropic.ClaudeCode</code>。安装方式与系统要求以 <a href="https://code.claude.com/docs/en/installation" target="_blank" rel="noopener">官方文档</a> 为准，核验于 2026-07-15。</p>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-num">3</div>
-            <div class="step-body">
-              <h3>验证安装</h3>
-              <p>输入以下命令，看到小螃蟹就说明安装成功了：</p>
-              <div class="code-block">
-                <button class="copy-btn">Copy</button>
-                <code>claude</code>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ MODEL ============ -->
-<section class="section" style="background:var(--bg-alt);" id="model">
-  <div class="container">
-    <div class="section-hd reveal">
-      <div class="section-tag">Step 2 / 3</div>
-      <h2 class="section-title">选择账户与模型入口</h2>
-      <p class="section-desc">官方登录是默认路径；多模型管理属于可选的第三方扩展，不代表 Anthropic、OpenAI 或模型厂商背书。</p>
-    </div>
-
-    <div class="reveal">
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">1</div>
-          <div class="step-body">
-            <h3>先完成官方登录</h3>
-            <p>首次运行 <code>claude</code> 后，按提示使用 Claude 订阅、Claude Console，或官方文档列出的企业云平台登录。账户、套餐与地区必须符合 Anthropic 当前支持范围。</p>
-            <div class="callout">
-              <div class="callout-label">以官方文档为准</div>
-              <p>登录方式、系统要求与支持地区会变化，请在操作前核对来源。</p>
-            </div>
-            <p class="hint-text"><a href="https://code.claude.com/docs/en/quickstart" target="_blank" rel="noopener">Claude Code Quickstart</a> · <a href="https://www.anthropic.com/supported-countries" target="_blank" rel="noopener">Anthropic 支持地区</a>（均核验于 2026-07-15）</p>
-          </div>
-        </div>
-
-        <div class="step">
-          <div class="step-num">2</div>
-          <div class="step-body">
-            <h3>可选：使用 CC Switch 管理多种 Agent 与模型入口</h3>
-            <p>CC Switch 是独立社区维护的开源桌面工具，可管理 Claude Code、Codex、Gemini CLI 等 Agent 的配置，并支持部分第三方服务商。它不是这些厂商的官方组件，兼容性、安全性和更新节奏由其上游项目负责。</p>
-            <div class="callout">
-              <div class="callout-label">只从官方渠道获取</div>
-              <p>CC Switch 上游明确要求仅使用 ccswitch.io、GitHub 源码仓库和 GitHub Releases。本站不镜像安装包，也不代收账号或 API Key。</p>
-            </div>
-            <div class="model-links">
-              <p class="model-links-title">↓ CC Switch 上游入口</p>
-              <div class="model-links-grid">
-                <a href="https://github.com/farion1231/cc-switch" target="_blank" rel="noopener" class="model-link-card recommended">
-                  <span class="model-link-badge">上游</span>
-                  <span class="model-link-name">源码与说明</span>
-                  <span class="model-link-url">github.com/farion1231/cc-switch</span>
-                </a>
-                <a href="https://github.com/farion1231/cc-switch/releases" target="_blank" rel="noopener" class="model-link-card">
-                  <span class="model-link-name">官方 Releases</span>
-                  <span class="model-link-url">始终选择最新受信版本</span>
-                </a>
-                <a href="https://github.com/farion1231/cc-switch/blob/main/docs/user-manual/en/2-providers/2.1-add.md" target="_blank" rel="noopener" class="model-link-card">
-                  <span class="model-link-name">Provider 手册</span>
-                  <span class="model-link-url">配置项会随版本变化</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="step">
-          <div class="step-num">3</div>
-          <div class="step-body">
-            <h3>只接入你有权使用的服务</h3>
-            <p>例如 GPT 或 GLM，应分别使用你自己的 OpenAI 或智谱账号/API Key，并遵守对应服务的地区支持、计费与使用条款。第三方路由可能与官方客户端能力不完全兼容；配置前先备份，切换后用最小测试验证，再处理真实项目。</p>
-            <p class="hint-block">不要把 API Key 粘贴到网页、聊天记录或仓库，也不要把本地代理暴露到局域网或公网。使用 CC Switch 的本地代理、OAuth 或模型映射前，阅读其最新风险提示，并核对 Claude Code、Codex 和所选模型服务商的条款。本站不保证第三方组合可用。</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ START ============ -->
-<section class="section" id="start">
-  <div class="container">
-    <div class="section-hd reveal">
-      <div class="section-tag">Step 3 / 3</div>
-      <h2 class="section-title">第一次在项目里使用</h2>
-      <p class="section-desc">安装并完成账户配置后，从一个边界清晰的练习项目开始。</p>
-    </div>
-
-    <div class="reveal">
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">1</div>
-          <div class="step-body">
-            <h3>进入你的工作文件夹</h3>
-            <p>不要在根目录启动 Claude Code。先用 cd 命令进入你想工作的文件夹：</p>
-            <div class="code-block">
-              <button class="copy-btn">Copy</button>
-              <code>cd 你的文件夹路径</code>
-            </div>
-            <p class="hint-text">💡 输入 cd 和空格后，直接把文件夹拖进终端窗口。</p>
-            <p class="hint-block">还没有项目？没关系，直接在命令行输入 <code>claude</code> 即可启动，后续随时可以切换到项目目录。</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <div class="step-body">
-            <h3>启动 Claude Code</h3>
-            <div class="code-block">
-              <button class="copy-btn">Copy</button>
-              <code>claude</code>
-            </div>
-            <p class="hint-text">保留默认权限确认。执行命令、修改文件或访问外部服务前，先看清影响范围。</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <div class="step-body">
-            <h3>完成首次设置</h3>
-            <p>第一次启动会让你选颜色主题、确认安全提示、设置终端选项。按提示走就行，都用默认的推荐设置。</p>
-            <div class="callout">
-              <div class="callout-label">为什么要 cd 到文件夹再启动？</div>
-              <p>当前工作目录会成为默认项目上下文。选择一个范围清晰的目录，可以减少误读无关文件和误改其他项目的风险；仍需逐项审查工具权限。</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ DONE ============ -->
-<section class="section" style="background:var(--bg-alt);">
-  <div class="container">
-    <div class="reveal" style="text-align:center;">
-      <div class="section-tag">Done</div>
-      <h2 class="section-title" style="color:var(--term-green);"><span class="decode" data-text="安装完成。">安装完成。</span></h2>
-      <p class="section-desc" style="margin-bottom:36px;">安装只是开始。接下来把项目范围、权限和验证标准写清楚，再让 Agent 工作。</p>
+<main id="main">
+  <section class="hero" style="min-height:72vh;">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">// route selector</p>
+      <h1><span class="decode" data-decode-hero data-decode-delay="600" data-text="先选一个 Agent。">先选一个 Agent。</span></h1>
+      <p class="hero-sub">Claude Code 和 Codex 是两条平行路线，没有隐藏的“正确答案”。<br>选一个走通第一个项目，比同时配置两个更重要。</p>
       <div class="btn-group">
-        <a href="usage.html" class="btn btn-primary">→ 学会用好</a>
-        <a href="index.html" class="btn btn-secondary">返回首页</a>
+        <a href="#choose" class="btn btn-primary">→ 看两个入口</a>
+        <a href="learn/mindset/" class="btn btn-secondary">先看第 0 关</a>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <section class="section" id="choose">
+    <div class="container">
+      <div class="section-hd reveal">
+        <div class="section-tag">Step 1</div>
+        <h2 class="section-title">二选一，然后沿单一路径前进</h2>
+        <p class="section-desc">每条课程都从官方入口、支持范围和最小测试开始。账号、地区和费用以对应厂商当前规则为准。</p>
+      </div>
+      <div class="grid-2 reveal">
+        <article class="card">
+          <div class="section-tag">Claude Code</div>
+          <h3>在终端里与项目协作</h3>
+          <p>适合希望从命令行开始，逐步理解项目文件、权限确认和本地验证的新手。</p>
+          <p style="margin-top:22px;"><a href="learn/claude-code/" class="btn btn-primary">进入 Claude Code 课程</a></p>
+        </article>
+        <article class="card">
+          <div class="section-tag">Codex</div>
+          <h3>沿 OpenAI 官方路径开始</h3>
+          <p>适合希望用 Codex 完成同一套“说清目标—执行—验收”工作流的新手。</p>
+          <p style="margin-top:22px;"><a href="learn/codex/" class="btn btn-primary">进入 Codex 课程</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--bg-alt);">
+    <div class="container">
+      <div class="section-hd reveal">
+        <div class="section-tag">First success</div>
+        <h2 class="section-title">第一次只验证三件事</h2>
+      </div>
+      <div class="steps reveal" style="max-width:720px;margin:0 auto;">
+        <div class="step"><div class="step-num">1</div><div class="step-body"><h3>Agent 能正常回复</h3><p>先完成课程里的最小测试，不急着接入更多模型或工具。</p></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-body"><h3>项目范围清楚</h3><p>只在专门的练习文件夹开始，执行命令和修改文件前看清权限提示。</p></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-body"><h3>结果可以亲自验收</h3><p>打开生成的页面，检查文字、链接和手机宽度，而不是只相信“已完成”。</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="reveal" style="max-width:720px;margin:0 auto;text-align:center;">
+        <div class="section-tag">After the core route</div>
+        <h2 class="section-title">多模型放在最后</h2>
+        <p class="section-desc" style="margin-bottom:32px;">GPT、GLM 等模型用于完成核心项目后的兼容性比较。实验必须遵守各平台的账号、地区、计费与使用条款。</p>
+        <div class="btn-group">
+          <a href="learn/compatibility-lab/" class="btn btn-secondary">查看兼容实验室</a>
+          <a href="starter/" class="btn btn-primary">→ 去做第一个网页</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
 
 <footer>
-  <div class="footer-mark">Made with Claude Code</div>
-  <p class="footer-line">by 小满 · 2026</p>
-  <p class="footer-line en">This page was made by Claude Code — and so can yours.</p>
+  <div class="footer-mark">Agent 0→1 CN · route gateway</div>
+  <p class="footer-line">官方路径优先 · 第三方实验明确标注</p>
 </footer>
 
 <script defer src="three.min.js"></script>

@@ -1,79 +1,52 @@
-# Claude Code Intro
+# Agent Zero to One CN
 
-[![CI](https://github.com/danger-English/claude-code-intro/actions/workflows/validate.yml/badge.svg)](https://github.com/danger-English/claude-code-intro/actions/workflows/validate.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+帮助中文零基础用户完成第一个 Agent 项目的开源课程。Claude Code 与 Codex 是平行入口；完成核心项目后，再进入作品馆、GitHub / Skill 进阶和可选的多模型兼容实验。
 
-面向中文初学者的开源 AI Coding Agent 入门与 Agent Skill 导航项目。它把安装、基础使用、个人实践案例和 Skill 发现整理成一套可直接浏览的静态网站，并提供轻量的 Skill 匹配 API。
+- 站点：https://cclearning.cn/
+- GitHub Pages：https://danger-English.github.io/agent-zero-to-one-cn/
 
-- 在线站点：https://danger-English.github.io/claude-code-intro/
-- 自定义域名：https://cclearning.cn/（与 GitHub Pages 指向同一站点）
+## 学习路线
 
-## 项目解决什么问题
+`第 0 关心法 → Claude Code / Codex 二选一 → 第一个网页 → 实操作品 → GitHub / Skill 进阶 → 可选兼容实验室`
 
-- 用中文、低门槛的方式解释 AI Coding Agent 能做什么。
-- 提供可复用的安装、使用和项目启动材料。
-- 把分散在不同上游仓库的 Agent Skills 做成可搜索的导航。
-- 为初学者保留上游来源、安装命令和许可证入口。
+| 入口 | 内容 |
+|---|---|
+| [学习路线](learn/index.html) | 心法、Claude Code、Codex、GitHub 与兼容实验 |
+| [第一个网页](starter/index.html) | 无构建工具的单文件起步项目 |
+| [30 分钟作品馆](gallery/index.html) | 四个原创、无外部请求的互动页面 |
+| [Skill 导航](skills.html) | 只链接上游来源和安装命令 |
+| [GitHub 检索原型](prototype.html) | 搜索公开上游项目，不代理下载 |
 
-第三方 Skill 不在本仓库镜像或重新打包。页面和 API 只提供上游链接与安装命令，安装前请查看并遵守对应项目的许可证。
+GPT、GLM 等模型仅用于核心路线之后的兼容性实验。项目不提供规避地域、账户或平台规则的方法，也不镜像第三方 Skill、安装器或压缩包。
 
-## 网站结构
+## 维护者的 API 额度工作流
 
-| 页面 | 文件 | 内容 |
-|---|---|---|
-| 为什么要用 | [index.html](index.html) | 作品展示与核心能力 |
-| 怎么安装 | [install.html](install.html) | macOS / Windows 入门安装 |
-| 怎么用好 | [usage.html](usage.html) | 项目约束与可复用模板 |
-| Skills | [skills.html](skills.html) | Skill 介绍、搜索与上游安装入口 |
-| 实战经验 | [experience.html](experience.html) | 建站案例、经验文档与启动包 |
-| 检索原型 | [prototype.html](prototype.html) | GitHub 公开仓库中的上游 Skill 搜索实验 |
+API 额度用于开源维护，不用于公开聊天端点：
 
-## 技术栈
+1. 为网页课程和起步项目生成候选实现、测试清单与审查建议；
+2. 从官方文档和发布说明发现事实变化，以 GitHub 和精选社区案例补充线索；
+3. 把确认后的变化整理为带来源、日期和复核状态的中文候选更新；
+4. 辅助 Issue 分类、PR 审查和 Release Notes 草稿。
 
-- 纯 HTML、CSS 和原生 JavaScript
-- Vercel Serverless Functions
-- Three.js 粒子背景
-- 基于关键词的本地需求匹配
-- GitHub API，用于检索公开的上游 Skill 项目
+所有模型输出都只是候选材料：不自动合并、不自动发布、不运行外部仓库代码。密钥只放在本地环境变量或 GitHub Secret；输入限于公开或已获授权的材料。事实优先引用官方来源，社区内容只作为发现线索，最终由维护者复核。
 
-## 本地预览
+公开 API 契约保持为 `/api/concierge` 与 `/api/search`，两者不调用模型、不接收密钥，也不返回第三方文件。
 
-直接用浏览器打开 `index.html` 即可预览静态页面。
-
-若要测试 Serverless API，请配置环境变量后使用 Vercel 本地开发：
-
-```powershell
-npx vercel dev
-```
-
-| 环境变量 | 用途 | 必需 |
-|---|---|---:|
-| `GITHUB_TOKEN` | 提高 GitHub API 限额；只需读取公开仓库 | 否 |
-
-## 验证
+## 本地验证与发布
 
 ```powershell
 npm run check
 npm test
+npm run build:release -- --dry-run
 ```
 
-检查会验证本地资源链接、JavaScript 语法、API 输入边界、第三方 Skill 镜像和高风险发布文案。相同检查也会在 Pull Request 和默认分支推送时由 GitHub Actions 运行。
+检查覆盖本地链接、JavaScript 语法、公开边界、凭据特征和 `release-files.txt` 允许清单。`v*` 标签会在验证通过后使用原生 `git archive` 生成公开 ZIP，并上传为 GitHub Release 附件；生成的 ZIP 不进入仓库历史。
 
-## 贡献
+## 公开边界与许可
 
-欢迎提交 Issue 或 Pull Request。开始前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md) 和 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。
+- 不提交密钥、个人数据、本地路径、可执行文件、环境文件或历史压缩包。
+- 第三方 Skill 与工具只提供上游链接；安装前请自行核对来源和许可证。
+- 素材归属见 [ASSET_PROVENANCE.md](ASSET_PROVENANCE.md)，第三方声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+- 原创代码与文档采用 [MIT License](LICENSE)。产品名称和商标属于各自权利人；本项目不代表任何厂商官方背书。
 
-维护重点包括：
-
-- 修复失效链接和过期安装命令；
-- 核对上游 Skill 的来源与许可证变化；
-- 改进中文初学者文档；
-- 为页面和 API 增加可复现的检查。
-
-安全问题请按 [SECURITY.md](SECURITY.md) 私下报告。
-
-## 许可证
-
-本项目原创代码与文档采用 [MIT License](LICENSE)。第三方依赖和资产保持各自许可证，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
-
-Claude、Claude Code、OpenAI、Codex 及其他产品名称属于各自权利人。本项目为社区维护项目，与这些公司不存在隶属或官方背书关系。
+贡献前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)，安全问题按 [SECURITY.md](SECURITY.md) 私下报告。

@@ -6,7 +6,9 @@
 
 ## Reporting a vulnerability
 
-优先使用 GitHub 仓库的 **Security → Report a vulnerability** 私下报告。如果该入口暂不可用，请发送邮件至 `3602822098@qq.com`，主题注明 `[Security] claude-code-intro`。不要在公开 Issue 或第一封邮件中提交密钥、令牌、个人信息或可直接利用的敏感数据；维护者确认安全沟通方式后再补充细节。
+请使用 GitHub 仓库的 **Security → Report a vulnerability** 私下报告。不要在公开 Issue 中提交漏洞细节、密钥、令牌、个人信息或可直接利用的数据。
+
+如果私下报告入口不可用，可以新建一个不含技术细节的公开 Issue，仅说明“Private vulnerability reporting is unavailable”。维护者会先恢复私下报告入口，再请你通过该入口补充信息。
 
 报告请包含：
 

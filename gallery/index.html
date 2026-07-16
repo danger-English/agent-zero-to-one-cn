@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="四个无需安装、可直接试玩的中文 Agent 网页作品。">
+  <title>30 分钟作品馆｜Agent 0→1 中文入门</title>
+  <style>
+    :root { color-scheme:light; --ink:#182018; --paper:#f3efd9; --lime:#d9ff57; --line:#182018; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:"Noto Serif SC","Songti SC",serif; }
+    a { color:inherit; }
+    .skip { position:absolute; left:-999px; }
+    .skip:focus { left:1rem; top:1rem; z-index:5; background:#fff; padding:.7rem 1rem; border:2px solid; }
+    header,main,footer { width:min(1120px,calc(100% - 32px)); margin:auto; }
+    header { display:flex; justify-content:space-between; align-items:center; padding:24px 0; border-bottom:3px solid var(--line); }
+    .brand { font-family:ui-monospace,monospace; font-weight:900; text-decoration:none; letter-spacing:-.04em; }
+    .back { font-size:.9rem; text-underline-offset:4px; }
+    .hero { padding:clamp(56px,9vw,110px) 0 48px; display:grid; grid-template-columns:1.35fr .65fr; gap:42px; align-items:end; }
+    .eyebrow { font:700 .78rem ui-monospace,monospace; letter-spacing:.16em; text-transform:uppercase; }
+    h1 { margin:.45rem 0 1rem; max-width:760px; font-size:clamp(3.2rem,9vw,7.8rem); line-height:.82; letter-spacing:-.09em; }
+    .intro { max-width:30rem; font-size:1.08rem; line-height:1.8; }
+    .stamp { justify-self:end; width:180px; aspect-ratio:1; border:3px solid; border-radius:50%; display:grid; place-items:center; text-align:center; font:800 1rem/1.35 ui-monospace,monospace; transform:rotate(8deg); background:var(--lime); box-shadow:7px 7px 0 var(--line); }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border-top:3px solid; border-left:3px solid; }
+    .card { min-height:320px; padding:30px; border-right:3px solid; border-bottom:3px solid; display:flex; flex-direction:column; text-decoration:none; transition:transform .18s ease,background .18s ease; }
+    .card:nth-child(1) { background:#fff9c9; }
+    .card:nth-child(2) { background:#ff8b68; }
+    .card:nth-child(3) { background:#9dd8ff; }
+    .card:nth-child(4) { background:#171717; color:#f8f2df; }
+    .card:hover,.card:focus-visible { transform:translate(-6px,-6px); box-shadow:6px 6px 0 var(--line); outline:none; z-index:1; }
+    .number { font:800 .82rem ui-monospace,monospace; }
+    .card h2 { margin:auto 0 1rem; font-size:clamp(2rem,5vw,4.1rem); line-height:.94; letter-spacing:-.06em; }
+    .card p { margin:0; max-width:34rem; line-height:1.7; }
+    .meta { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-top:24px; font:700 .76rem ui-monospace,monospace; text-transform:uppercase; }
+    .pill { border:2px solid currentColor; border-radius:999px; padding:.35rem .6rem; }
+    footer { padding:38px 0 50px; font:600 .78rem/1.7 ui-monospace,monospace; }
+    @media (max-width:720px) { .hero { grid-template-columns:1fr; } .stamp { justify-self:start; width:136px; } .grid { grid-template-columns:1fr; } .card { min-height:270px; } }
+    @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto!important; transition:none!important; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header>
+    <a class="brand" href="../index.html">AGENT 0→1 / CN</a>
+    <a class="back" href="../learn/index.html">返回学习路线</a>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">30 minute web lab · no install</div>
+        <h1>先做出来，<br>再学明白。</h1>
+        <p class="intro">四个完全原创、打开就能玩的单页作品。选一个，改文案、颜色或交互，然后把“我想要什么”交给 Agent，把“我喜不喜欢”留给自己判断。</p>
+      </div>
+      <div class="stamp" aria-label="四个作品，全部本地运行">04 PROJECTS<br>100% LOCAL</div>
+    </section>
+    <section class="grid" aria-label="作品列表">
+      <a class="card" href="highlight-card.html">
+        <span class="number">PROJECT 01</span><h2>重点<br>高亮卡</h2>
+        <p>把一句普通的话，变成像从报纸上剪下来的观点卡片。</p>
+        <span class="meta"><span>文案 × 排版</span><span class="pill">开始试玩 →</span></span>
+      </a>
+      <a class="card" href="magazine-cover.html">
+        <span class="number">PROJECT 02</span><h2>我的<br>杂志封面</h2>
+        <p>给今天的自己做一期封面：标题、主题和日期都由你决定。</p>
+        <span class="meta"><span>编辑 × 设计</span><span class="pill">开始试玩 →</span></span>
+      </a>
+      <a class="card" href="decision-wheel.html">
+        <span class="number">PROJECT 03</span><h2>今天<br>做什么</h2>
+        <p>写下选择，转动轮盘。它不替你决定，只帮你打破停滞。</p>
+        <span class="meta"><span>输入 × 交互</span><span class="pill">开始试玩 →</span></span>
+      </a>
+      <a class="card" href="neon-words.html">
+        <span class="number">BONUS 04</span><h2>霓虹<br>一句话</h2>
+        <p>用字色和光晕调出自己的夜间招牌，可选试玩，不影响主线。</p>
+        <span class="meta"><span>可选 × 视觉</span><span class="pill">点亮它 →</span></span>
+      </a>
+    </section>
+  </main>
+  <footer>所有页面均为本项目原创 HTML / CSS / JavaScript，不读取账号、不上传内容、不请求外部资源。</footer>
+</body>
+</html>

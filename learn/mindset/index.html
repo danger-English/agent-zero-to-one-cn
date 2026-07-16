@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 0 关：人与 Agent 的协作心法</title>
+<meta name="description" content="开始使用 Agent 前，先明确人的目标、授权与验收职责，以及 Agent 的计划、执行和排错职责。">
+<link rel="stylesheet" href="../../style.css?v=1.0.0">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+<div class="progress" id="progress"></div>
+<nav class="nav" aria-label="课程导航">
+  <a href="../../index.html" class="nav-logo">agent 0→1</a>
+  <div class="nav-links"><a href="../">学习路线</a><a href="./" class="active" aria-current="page">第 0 关</a><a href="../../starter/">第一个网页</a></div>
+</nav>
+
+<main id="main">
+  <section class="hero" style="min-height:68vh;">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">// lesson 00 · mindset</p>
+      <h1>先学会合作，<br>再学习工具。</h1>
+      <p class="hero-sub">Agent 能做很多事，但“做什么、允许什么、怎样算完成”仍由你决定。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-hd reveal"><div class="section-tag">Division of Work</div><h2 class="section-title">把责任分清楚</h2></div>
+      <div class="grid-2 reveal">
+        <article class="card"><h3>你负责</h3><p>提出真实目标；选择工具和方案；确认权限与风险；查看预览、差异和测试；决定是否接受结果。</p></article>
+        <article class="card"><h3>Agent 负责</h3><p>补问缺失信息；给出最小计划；在授权范围内修改；运行检查；解释失败并继续修正。</p></article>
+      </div>
+      <blockquote class="pull-quote reveal" style="max-width:760px;margin:48px auto 0;">Agent 交付的是候选结果。你验收过的结果，才是项目结果。</blockquote>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-hd reveal"><div class="section-tag">First Prompt</div><h2 class="section-title">一个好任务，只有四块</h2><p class="section-desc">目标、现状、边界、完成标准。先写清楚，再让 Agent 动手。</p></div>
+      <div class="code-block reveal" style="max-width:760px;margin:0 auto;"><button class="copy-btn" type="button">Copy</button><code>目标：做一个能在手机上阅读的个人介绍网页。
+现状：当前文件夹是空的，我没有前端经验。
+边界：只用一个 index.html；不添加外部图片或第三方脚本。
+完成标准：本地浏览器能打开；390px 宽无横向滚动；Tab 键能访问所有链接。
+
+请先复述你的计划和将要创建的文件，等我确认后再修改。</code></div>
+      <div class="callout reveal" style="max-width:760px;margin:28px auto 0;"><div class="callout-label">第一次授权</div><p>先让 Agent 只读取当前文件夹并说明计划。看懂计划后，再允许它创建文件。不要把密码、密钥或私人资料放进提示词。</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-hd reveal"><div class="section-tag">Choose a Tool</div><h2 class="section-title">现在，平行二选一</h2><p class="section-desc">两条路线都通向同一个第一个网页，选能正常使用的一条即可。</p></div>
+      <div class="btn-group reveal" style="justify-content:center;"><a class="btn btn-secondary" href="../claude-code/">Claude Code 路线</a><a class="btn btn-secondary" href="../codex/">Codex 路线</a></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="footer-mark">Lesson 00 complete</div><p class="footer-line">下一步：选择一个 Agent 工具</p></footer>
+<script src="../../shared.js"></script>
+</body>
+</html>

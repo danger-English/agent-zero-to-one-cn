@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Skill Concierge — 全网 Skill 检索实验</title>
+  <title>GitHub Skill 搜索 — Agent 0→1 CN</title>
+  <meta name="description" content="从 GitHub 公开仓库检索 Agent Skill 上游项目，查看来源并复制安装命令。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=1.0.0">
@@ -153,6 +154,9 @@
       animation: spin 0.8s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      .loading-spinner { animation: none; }
+    }
     .loading-bar span { font-family: var(--ff-mono); font-size: 13px; color: var(--ink-3); }
 
     /* Hidden */
@@ -172,23 +176,29 @@
   </style>
 </head>
 <body>
+<a class="skip-link" href="#main">跳到主要内容</a>
 
 <canvas id="particles-bg"></canvas>
 
 <!-- Nav -->
-<nav class="proto-nav">
-  <div class="logo">SKILL<span>/CONCIERGE</span></div>
+<nav class="proto-nav" aria-label="主导航">
+  <a class="logo" href="index.html">AGENT 0→1<span>/SEARCH</span></a>
   <div style="display:flex;gap:20px;">
+    <a href="learn/">学习路线</a>
+    <a href="gallery/">作品馆</a>
     <a href="skills.html">Skill 库</a>
+    <a href="prototype.html" aria-current="page">GitHub 搜索</a>
     <a href="index.html">首页</a>
   </div>
 </nav>
+
+<main id="main" tabindex="-1">
 
 <!-- Hero -->
 <section class="proto-hero">
   <div class="tag">Open Skill Search</div>
   <h1>库内找不到？<br><em>全网帮你搜</em></h1>
-  <p>描述你的需求，AI 从全球 Skill 生态中找到上游项目。<br>查看源码，一键复制安装命令。</p>
+  <p>先查本地上游索引，再按需检索 GitHub 公开仓库。<br>只有通过来源校验的命令才可复制。</p>
 </section>
 
 <!-- Interactive Demo -->
@@ -220,8 +230,8 @@
 
   <!-- Search -->
   <div class="search-box">
-    <input type="text" id="query-input" placeholder="描述你的需求，例如：我想做一个数据库管理工具" />
-    <button id="search-btn" onclick="startSearch()">搜索 Skill</button>
+    <input type="text" id="query-input" maxlength="200" aria-label="Skill 搜索需求" placeholder="描述你的需求，例如：我想做一个数据库管理工具" />
+    <button type="button" id="search-btn" onclick="startSearch()">搜索 Skill</button>
   </div>
 
   <!-- Loading -->
@@ -242,15 +252,16 @@
     <div id="network-list"></div>
   </div>
 </section>
+</main>
 
 <footer class="proto-footer">
-  Skill Concierge — Open-source prototype · 2026
+  Agent 0→1 CN — upstream-only search prototype · 2026
 </footer>
 
 <script>
 // ── Glow cursor ball (from shared.js) ──
 (function() {
-  if ('ontouchstart' in window) return;
+  if ('ontouchstart' in window || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const c = { core: '#F5A623', glow: 'rgba(245,166,35,' };
   const ball = document.createElement('div');
   ball.className = 'cursor-ball';
@@ -275,10 +286,8 @@
 // ── State ──
 let currentStep = 1;
 
-// ── API Base ──
-const API_BASE = location.hostname === 'localhost' || location.hostname === '127.0.0.1'
-  ? location.origin
-  : 'https://claude-code-intro-zeta.vercel.app';
+// Same-origin serverless API is optional; GitHub Pages uses static/browser fallbacks.
+const CAN_TRY_SAME_ORIGIN_API = location.protocol !== 'file:' && !location.hostname.endsWith('.github.io');
 
 // ── Step management ──
 function setStep(n) {
@@ -330,11 +339,13 @@ async function startSearch() {
   hide('network-results');
 
   try {
-    const res = await fetch(API_BASE + '/api/concierge', {
+    if (!CAN_TRY_SAME_ORIGIN_API) throw new Error('static-host');
+    const res = await fetch(new URL('/api/concierge', location.origin), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ query }),
     });
+    if (!res.ok) throw new Error('api-unavailable');
     const data = await res.json();
     hideLoading();
 
@@ -365,7 +376,9 @@ async function startSearch() {
 
 function showFreeResult(data) {
   const el = document.getElementById('free-results');
-  const command = encodeURIComponent(data.installCmd || '');
+  const sourceUrl = safeGitHubUrl(data.sourceUrl);
+  const trustedCommand = isTrustedInstallCommand(data.installCmd, sourceUrl);
+  const command = trustedCommand ? encodeURIComponent(data.installCmd) : '';
   el.innerHTML = `
     <div class="result-panel">
       <div class="result-header">
@@ -378,8 +391,8 @@ function showFreeResult(data) {
         ${data.note ? '<span>' + escapeHtml(data.note) + '</span>' : ''}
       </div>
       <div class="result-actions">
-        ${data.installCmd ? '<button class="btn btn-primary" onclick="copyEncoded(\'' + command + '\')">复制安装命令</button>' : ''}
-        ${data.sourceUrl ? '<a class="btn btn-outline" href="' + escapeHtml(data.sourceUrl) + '" target="_blank" rel="noopener">查看上游</a>' : ''}
+        ${trustedCommand ? '<button type="button" class="btn btn-primary" onclick="copyEncoded(\'' + command + '\')">复制安装命令</button>' : (data.installCmd ? '<code>未验证命令：' + escapeHtml(data.installCmd) + '</code>' : '')}
+        ${sourceUrl ? '<a class="btn btn-outline" href="' + escapeHtml(sourceUrl) + '" target="_blank" rel="noopener noreferrer">查看上游</a>' : '<span>来源未通过校验</span>'}
       </div>
     </div>
   `;
@@ -393,16 +406,22 @@ async function doFullSearch() {
   const query = document.getElementById('query-input').value.trim();
 
   try {
-    const res = await fetch(API_BASE + '/api/search', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ query }),
-    });
-    const data = await res.json();
+    let results = [];
+    if (CAN_TRY_SAME_ORIGIN_API) {
+      try {
+        const res = await fetch(new URL('/api/search', location.origin), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query }),
+        });
+        if (res.ok) results = (await res.json()).results || [];
+      } catch {}
+    }
+    if (!results.length) results = await searchGitHubRepositories(query);
     hideLoading();
 
-    if (data.results && data.results.length > 0) {
-      showNetworkResults(data.results);
+    if (results.length > 0) {
+      showNetworkResults(results);
     } else {
       showNetworkEmpty();
     }
@@ -412,11 +431,34 @@ async function doFullSearch() {
   }
 }
 
+async function searchGitHubRepositories(query) {
+  const term = query.replace(/[^\p{L}\p{N}_. -]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
+  if (!term) return [];
+  const url = new URL('https://api.github.com/search/repositories');
+  url.searchParams.set('q', `${term} agent skill`);
+  url.searchParams.set('sort', 'stars');
+  url.searchParams.set('per_page', '5');
+  const response = await fetch(url, { headers: { Accept: 'application/vnd.github+json' } });
+  if (!response.ok) return [];
+  const data = await response.json();
+  return (data.items || []).map(repo => ({
+    id: repo.name,
+    name: repo.name,
+    repo: repo.full_name,
+    desc: repo.description || '',
+    stars: repo.stargazers_count,
+    sourceUrl: repo.html_url,
+    installCmd: null,
+    resultType: 'repository',
+  }));
+}
+
 function showNetworkResults(results) {
   const list = document.getElementById('network-list');
   list.innerHTML = results.map(r => {
-    const command = r.installCmd ? encodeURIComponent(r.installCmd) : '';
-    const sourceUrl = r.sourceUrl || r.html_url;
+    const sourceUrl = safeGitHubUrl(r.sourceUrl || r.html_url);
+    const trustedCommand = isTrustedInstallCommand(r.installCmd, sourceUrl);
+    const command = trustedCommand ? encodeURIComponent(r.installCmd) : '';
     return `
       <div class="result-panel">
         <div class="result-header">
@@ -429,8 +471,8 @@ function showNetworkResults(results) {
           ${r.stars ? '<span>★ ' + Number(r.stars) + '</span>' : ''}
         </div>
         <div class="result-actions">
-          ${command ? `<button class="btn btn-primary" onclick="copyEncoded('${command}')">复制安装命令</button>` : ''}
-          ${sourceUrl ? `<a class="btn btn-outline" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener">查看上游</a>` : ''}
+          ${trustedCommand ? `<button type="button" class="btn btn-primary" onclick="copyEncoded('${command}')">复制安装命令</button>` : (r.installCmd ? `<code>未验证命令：${escapeHtml(r.installCmd)}</code>` : '')}
+          ${sourceUrl ? `<a class="btn btn-outline" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">查看上游</a>` : '<span>来源未通过校验</span>'}
         </div>
       </div>
     `;
@@ -467,12 +509,32 @@ function escapeHtml(value) {
   })[char]);
 }
 
+function safeGitHubUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && url.hostname === 'github.com' && /^\/[^/]+\/[^/]+(?:\/|$)/.test(url.pathname)
+      ? url.href
+      : '';
+  } catch {
+    return '';
+  }
+}
+
+function isTrustedInstallCommand(command, sourceUrl) {
+  const match = String(command ?? '').match(/^npx skills add ([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)(?: --skill ([A-Za-z0-9_.-]+))?$/);
+  const safeUrl = safeGitHubUrl(sourceUrl);
+  if (!match || !safeUrl) return false;
+  const parts = new URL(safeUrl).pathname.split('/').filter(Boolean);
+  return match[1].toLowerCase() === `${parts[0]}/${parts[1]}`.toLowerCase();
+}
+
 function copyEncoded(encoded) {
   setStep(4);
   copyCmd(decodeURIComponent(encoded));
 }
 
 function copyCmd(cmd) {
+  if (!/^npx skills add [A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+(?: --skill [A-Za-z0-9_.-]+)?$/.test(cmd)) return;
   navigator.clipboard.writeText(cmd).then(() => {
     alert('已复制: ' + cmd);
   });
@@ -485,9 +547,12 @@ document.getElementById('query-input').addEventListener('keydown', e => {
 
 // ── Minimal particles ──
 (function() {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (prefersReducedMotion.matches) return;
+
   const canvas = document.getElementById('particles-bg');
   const ctx = canvas.getContext('2d');
-  let w, h, particles = [];
+  let w, h, raf, particles = [];
 
   function resize() {
     w = canvas.width = window.innerWidth;
@@ -506,6 +571,10 @@ document.getElementById('query-input').addEventListener('keydown', e => {
   }
 
   function draw() {
+    if (prefersReducedMotion.matches) {
+      raf = undefined;
+      return;
+    }
     ctx.clearRect(0, 0, w, h);
     for (const p of particles) {
       p.x += p.vx; p.y += p.vy;
@@ -516,8 +585,19 @@ document.getElementById('query-input').addEventListener('keydown', e => {
       ctx.fillStyle = 'rgba(245,166,35,' + p.a + ')';
       ctx.fill();
     }
-    requestAnimationFrame(draw);
+    raf = requestAnimationFrame(draw);
   }
+
+  prefersReducedMotion.addEventListener('change', () => {
+    if (prefersReducedMotion.matches) {
+      if (raf !== undefined) cancelAnimationFrame(raf);
+      raf = undefined;
+      ctx.clearRect(0, 0, w, h);
+    } else if (raf === undefined) {
+      draw();
+    }
+  });
+
   draw();
 })();
 </script>

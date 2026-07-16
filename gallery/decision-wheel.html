@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="输入选项并转动浏览器本地决策轮盘。"><title>今天做什么｜作品馆</title>
+  <style>
+    :root{--ink:#172033;--paper:#f6f2e8;--blue:#62a8ff;--yellow:#ffd94a;--pink:#ff7a91}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font-family:"KaiTi","STKaiti",serif;background-image:radial-gradient(var(--ink) .7px,transparent .7px);background-size:20px 20px}a{color:inherit;text-underline-offset:4px}
+    .skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.7rem;z-index:4}header,main{width:min(1080px,calc(100% - 32px));margin:auto}header{padding:22px 0;display:flex;justify-content:space-between;font:800 .76rem ui-monospace,monospace}
+    main{margin-top:24px;display:grid;grid-template-columns:minmax(270px,.7fr) minmax(0,1.3fr);gap:clamp(32px,8vw,90px);align-items:center}.panel{border:3px solid;border-radius:28px;padding:28px;background:#fff;box-shadow:9px 9px 0 var(--ink)}.tag{display:inline-block;border:2px solid;border-radius:99px;padding:.35rem .7rem;background:var(--yellow);font:800 .7rem ui-monospace,monospace}
+    h1{margin:.8rem 0 1.4rem;font-size:clamp(2.6rem,6vw,5rem);line-height:.88}label{display:block;font-weight:900;margin-bottom:.45rem}textarea{width:100%;min-height:150px;resize:vertical;border:2px solid;border-radius:12px;padding:.8rem;font:inherit}button{width:100%;border:3px solid;border-radius:99px;margin-top:1rem;padding:1rem;font:900 1rem ui-monospace,monospace;background:var(--pink);box-shadow:4px 4px 0 var(--ink);cursor:pointer}button:disabled{cursor:wait;opacity:.65}textarea:focus-visible,button:focus-visible,a:focus-visible{outline:4px solid var(--blue);outline-offset:3px}.hint{font-size:.8rem;line-height:1.6}
+    .machine{min-height:540px;display:grid;place-items:center;position:relative}.pointer{width:0;height:0;border-left:20px solid transparent;border-right:20px solid transparent;border-top:45px solid var(--ink);position:absolute;top:28px;z-index:2}.wheel{--turn:0deg;width:min(72vw,450px);aspect-ratio:1;border-radius:50%;border:10px solid var(--ink);background:conic-gradient(#ff7a91 0 25%,#ffd94a 25% 50%,#7ad6aa 50% 75%,#62a8ff 75%);box-shadow:0 0 0 9px #fff,14px 18px 0 #1720332e;transform:rotate(var(--turn));transition:transform 3s cubic-bezier(.12,.68,.18,1);position:relative}.wheel:after{content:"GO";position:absolute;inset:36%;display:grid;place-items:center;border:7px solid var(--ink);border-radius:50%;background:#fff;font:900 clamp(1.2rem,4vw,2.5rem) ui-monospace,monospace}
+    .result{position:absolute;bottom:0;min-width:min(88%,430px);border:3px solid;border-radius:16px;padding:.8rem 1rem;text-align:center;background:#fff;font-weight:900;box-shadow:5px 5px 0 var(--ink)}
+    @media(max-width:760px){main{grid-template-columns:1fr}.machine{min-height:420px}.pointer{top:2px}.result{bottom:-10px}}@media(prefers-reduced-motion:reduce){.wheel{transition-duration:.01s}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a><header><a href="index.html">← 作品馆</a><span>PROJECT 03 · PICK ONE THING</span></header>
+  <main id="main" tabindex="-1">
+    <form class="panel" id="editor"><span class="tag">不是命运，只是起点</span><h1>今天<br>做什么？</h1><label for="choices">每行一个选项（2–8 个）</label><textarea id="choices">做一个网页&#10;读十页书&#10;出门散步&#10;整理桌面</textarea><button id="spin">转一下</button><p class="hint">选项只留在当前页面；轮盘使用浏览器内置随机数。</p></form>
+    <section class="machine" aria-label="决策轮盘"><div class="pointer" aria-hidden="true"></div><div class="wheel" id="wheel"></div><p class="result" id="result" aria-live="polite">先写选项，再转一下。</p></section>
+  </main>
+  <script>
+    const colors=['#ff7a91','#ffd94a','#7ad6aa','#62a8ff','#d29cff','#ff9f59','#8cdce4','#b9df65'],choices=document.querySelector('#choices'),wheel=document.querySelector('#wheel'),result=document.querySelector('#result'),button=document.querySelector('#spin');let turns=0;
+    const read=()=>choices.value.split(/\r?\n/).map(value=>value.trim()).filter(Boolean).slice(0,8);
+    function paint(items){const step=360/items.length;wheel.style.background=`conic-gradient(${items.map((_,i)=>`${colors[i]} ${i*step}deg ${(i+1)*step}deg`).join(',')})`}
+    document.querySelector('#editor').addEventListener('submit',event=>{event.preventDefault();const items=read();if(items.length<2){result.textContent='请至少写两个选择。';choices.focus();return}paint(items);const bytes=new Uint32Array(1);crypto.getRandomValues(bytes);const selected=bytes[0]%items.length,step=360/items.length;turns+=5*360+(360-selected*step-step/2);wheel.style.setProperty('--turn',`${turns}deg`);button.disabled=true;result.textContent='轮盘转动中…';setTimeout(()=>{result.textContent=`先从「${items[selected]}」开始。`;button.disabled=false},matchMedia('(prefers-reduced-motion: reduce)').matches?20:3050)});paint(read());
+  </script>
+</body>
+</html>

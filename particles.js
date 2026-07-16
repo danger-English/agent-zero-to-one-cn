@@ -6,6 +6,8 @@
 (function () {
   if (typeof THREE === 'undefined') return;
   if ('ontouchstart' in window || window.innerWidth < 768) return;
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (prefersReducedMotion.matches) return;
 
   // ---- Page-specific accent colors ----
   const PAGE_COLORS = {
@@ -151,6 +153,10 @@
   let raf;
 
   function tick() {
+    if (prefersReducedMotion.matches || document.hidden) {
+      raf = undefined;
+      return;
+    }
     raf = requestAnimationFrame(tick);
     const t = clock.getElapsedTime();
 
@@ -243,6 +249,20 @@
 
   // ---- Pause when hidden ----
   document.addEventListener('visibilitychange', () => {
-    document.hidden ? cancelAnimationFrame(raf) : tick();
+    if (document.hidden) {
+      cancelAnimationFrame(raf);
+      raf = undefined;
+    } else if (!prefersReducedMotion.matches && raf === undefined) {
+      tick();
+    }
+  });
+
+  prefersReducedMotion.addEventListener('change', () => {
+    if (prefersReducedMotion.matches) {
+      cancelAnimationFrame(raf);
+      raf = undefined;
+    } else if (!document.hidden && raf === undefined) {
+      tick();
+    }
   });
 })();

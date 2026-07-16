@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第一个网页 — Agent 从零到一</title>
+<meta name="description" content="使用 Claude Code 或 Codex 完成一个安全、可验证的单文件个人介绍网页。">
+<link rel="stylesheet" href="../style.css?v=1.0.0">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+<div class="progress" id="progress"></div>
+<nav class="nav" aria-label="课程导航">
+  <a href="../index.html" class="nav-logo">agent 0→1</a>
+  <div class="nav-links"><a href="../learn/">学习路线</a><a href="./" class="active" aria-current="page">第一个网页</a><a href="../gallery/">作品馆</a></div>
+</nav>
+
+<main id="main">
+  <section class="hero" style="min-height:68vh;">
+    <div class="hero-bg"></div>
+    <div class="hero-content"><p class="hero-eyebrow">// lesson 02 · first website</p><h1>一个文件，<br>完成第一次闭环。</h1><p class="hero-sub">不需要框架和账号。让你选择的 Agent 创建一个 <code>index.html</code>，然后亲自预览、检查、修改。</p></div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-hd reveal"><div class="section-tag">Starter Prompt</div><h2 class="section-title">复制这段任务</h2><p class="section-desc">在一个不含私人资料的空文件夹中启动 Agent，再发送下面的内容。</p></div>
+      <div class="code-block reveal" style="max-width:820px;margin:0 auto;"><button class="copy-btn" type="button">Copy</button><code>请在当前空文件夹创建一个单文件 index.html，做成中文个人介绍页。
+
+内容使用虚构演示信息：姓名“林小宇”，身份“正在学习 Agent 的新手”，三个兴趣是阅读、摄影、做小网页。
+
+要求：
+1. 只用原生 HTML 和 CSS，不加载外部图片、字体、脚本或框架。
+2. 使用语义化标题、段落和链接；颜色对比清晰。
+3. 手机 390px 宽度下不能横向滚动。
+4. 页面包含“关于我”“正在做什么”“作品”三个区块；作品链接使用 https://example.com。
+5. 尊重 prefers-reduced-motion；不要自动播放、弹窗或收集数据。
+
+请先说明计划和将创建的文件。等我确认后再写入；完成后告诉我怎样在浏览器预览。</code></div>
+      <div class="callout reveal" style="max-width:820px;margin:26px auto 0;"><div class="callout-label">先用虚构信息</div><p>网页能工作以后，再由你决定是否替换成公开信息。不要写入家庭地址、私人手机号、账号密钥或不希望长期留在 Git 历史里的内容。</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-hd reveal"><div class="section-tag">Acceptance</div><h2 class="section-title">亲自完成五项验收</h2></div>
+      <div class="steps reveal" style="max-width:760px;margin:0 auto;">
+        <div class="step"><div class="step-num">1</div><div class="step-body"><h3>打开</h3><p>双击或通过本地静态服务器打开 <code>index.html</code>，页面没有空白和报错。</p></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-body"><h3>缩窄</h3><p>把浏览器宽度调到约 390px，文字可读且没有横向滚动。</p></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-body"><h3>键盘</h3><p>只按 Tab 和 Enter，可以找到并打开页面中的作品链接。</p></div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-body"><h3>检查内容</h3><p>确认没有真实私人信息、密钥、外部追踪脚本或无授权素材。</p></div></div>
+        <div class="step"><div class="step-num">5</div><div class="step-body"><h3>做一次人工修改</h3><p>让 Agent 按你的明确反馈改一处颜色、间距或文案，再重复前四项。</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-hd reveal"><div class="section-tag">First-party Skill</div><h2 class="section-title">完成后再做一次克制的润色</h2><p class="section-desc">仓库提供一份原创、最小的页面润色 Skill；先阅读内容，再让 Agent 使用。</p></div>
+      <div class="btn-group reveal" style="justify-content:center;"><a class="btn btn-secondary" href="personal-page-polish/SKILL.md">阅读 personal-page-polish</a><a class="btn btn-primary" href="../gallery/">→ 进入实操作品馆</a></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="footer-mark">First website complete</div><p class="footer-line">下一步：从作品馆选择一个 30 分钟项目</p></footer>
+<script src="../shared.js"></script>
+</body>
+</html>
