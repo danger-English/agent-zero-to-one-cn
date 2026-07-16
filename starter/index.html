@@ -18,22 +18,35 @@
 <main id="main">
   <section class="hero" style="min-height:68vh;">
     <div class="hero-bg"></div>
-    <div class="hero-content"><p class="hero-eyebrow">// lesson 02 · first website</p><h1>一个文件，<br>完成第一次闭环。</h1><p class="hero-sub">不需要框架和账号。让你选择的 Agent 创建一个 <code>index.html</code>，然后亲自预览、检查、修改。</p></div>
+    <div class="hero-content"><p class="hero-eyebrow">// lesson 02 · first website</p><h1>一个文件，<br>完成第一次闭环。</h1><p class="hero-sub">不用懂框架。先进入一个空文件夹，再让你选择的 Agent 创建 <code>index.html</code>，<br>最后亲手打开、检查、修改。</p></div>
   </section>
 
   <section class="section">
     <div class="container">
-      <div class="section-hd reveal"><div class="section-tag">Starter Prompt</div><h2 class="section-title">复制这段任务</h2><p class="section-desc">在一个不含私人资料的空文件夹中启动 Agent，再发送下面的内容。</p></div>
+      <div class="section-hd reveal"><div class="section-tag">Before the prompt</div><h2 class="section-title">先确认你真的在练习文件夹里</h2><p class="section-desc">如果你刚从 Claude Code 课程过来，已经做完这一步，可以直接往下。否则选择与你系统匹配的一组命令。</p></div>
+      <div class="grid-2 reveal">
+        <article class="card"><h3>Windows PowerShell</h3><div class="code-block" style="margin-top:14px;"><button class="copy-btn" type="button">Copy</button><code>mkdir "$env:USERPROFILE\sandbox\my-page"
+cd "$env:USERPROFILE\sandbox\my-page"</code></div></article>
+        <article class="card"><h3>macOS / Linux 终端</h3><div class="code-block" style="margin-top:14px;"><button class="copy-btn" type="button">Copy</button><code>mkdir -p ~/sandbox/my-page
+cd ~/sandbox/my-page</code></div></article>
+      </div>
+      <div class="callout reveal" style="max-width:820px;margin:26px auto 0;"><div class="callout-label">然后启动你已经选好的 Agent</div><p>Claude Code 输入 <code>claude</code>；Codex CLI 输入 <code>codex</code>。看到可以输入对话的界面，再继续。</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-hd reveal"><div class="section-tag">Starter Prompt</div><h2 class="section-title">复制这段任务</h2><p class="section-desc">先复制整段发给 Agent。它说完计划后，你确认只会创建 <code>index.html</code>，再允许它写文件。</p></div>
       <div class="code-block reveal" style="max-width:820px;margin:0 auto;"><button class="copy-btn" type="button">Copy</button><code>请在当前空文件夹创建一个单文件 index.html，做成中文个人介绍页。
 
 内容使用虚构演示信息：姓名“林小宇”，身份“正在学习 Agent 的新手”，三个兴趣是阅读、摄影、做小网页。
 
 要求：
 1. 只用原生 HTML 和 CSS，不加载外部图片、字体、脚本或框架。
-2. 使用语义化标题、段落和链接；颜色对比清晰。
-3. 手机 390px 宽度下不能横向滚动。
+2. 标题、正文和链接要清楚，文字与背景容易看清。
+3. 浏览器缩到手机那么窄时，页面仍然好读，不能左右滚动。
 4. 页面包含“关于我”“正在做什么”“作品”三个区块；作品链接使用 https://example.com。
-5. 尊重 prefers-reduced-motion；不要自动播放、弹窗或收集数据。
+5. 不要做自动播放、突然弹窗、晃眼动画或数据收集。
 
 请先说明计划和将创建的文件。等我确认后再写入；完成后告诉我怎样在浏览器预览。</code></div>
       <div class="callout reveal" style="max-width:820px;margin:26px auto 0;"><div class="callout-label">先用虚构信息</div><p>网页能工作以后，再由你决定是否替换成公开信息。不要写入家庭地址、私人手机号、账号密钥或不希望长期留在 Git 历史里的内容。</p></div>
@@ -44,8 +57,8 @@
     <div class="container">
       <div class="section-hd reveal"><div class="section-tag">Acceptance</div><h2 class="section-title">亲自完成五项验收</h2></div>
       <div class="steps reveal" style="max-width:760px;margin:0 auto;">
-        <div class="step"><div class="step-num">1</div><div class="step-body"><h3>打开</h3><p>双击或通过本地静态服务器打开 <code>index.html</code>，页面没有空白和报错。</p></div></div>
-        <div class="step"><div class="step-num">2</div><div class="step-body"><h3>缩窄</h3><p>把浏览器宽度调到约 390px，文字可读且没有横向滚动。</p></div></div>
+        <div class="step"><div class="step-num">1</div><div class="step-body"><h3>找到并打开</h3><p>进入 <code>sandbox/my-page</code>，双击 <code>index.html</code>。浏览器里能看到页面，不是空白，才继续。</p></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-body"><h3>把窗口拖窄</h3><p>把浏览器拖到手机那么窄（约 390px），文字仍然好读，页面不能左右晃动或滚动。</p></div></div>
         <div class="step"><div class="step-num">3</div><div class="step-body"><h3>键盘</h3><p>只按 Tab 和 Enter，可以找到并打开页面中的作品链接。</p></div></div>
         <div class="step"><div class="step-num">4</div><div class="step-body"><h3>检查内容</h3><p>确认没有真实私人信息、密钥、外部追踪脚本或无授权素材。</p></div></div>
         <div class="step"><div class="step-num">5</div><div class="step-body"><h3>做一次人工修改</h3><p>让 Agent 按你的明确反馈改一处颜色、间距或文案，再重复前四项。</p></div></div>
