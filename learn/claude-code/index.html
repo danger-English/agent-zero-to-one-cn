@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Claude Code 路线 — Agent 从零到一</title>
-<meta name="description" content="只使用 Anthropic 官方安装与账号文档，完成 Claude Code 的最小可用验证。">
+<meta name="description" content="从打开终端开始，选择官方或第三方社区安装路线，完成 Claude Code 安装、模型连接和第一次本地项目。">
 <link rel="stylesheet" href="../../style.css?v=1.0.0">
 </head>
 <body>
@@ -18,28 +18,111 @@
 <main id="main">
   <section class="hero" style="min-height:68vh;">
     <div class="hero-bg"></div>
-    <div class="hero-content"><p class="hero-eyebrow">// path a · equal choice</p><h1>Claude Code<br>最小起步。</h1><p class="hero-sub">只从 Anthropic 官方页面确认系统要求、安装方式和登录选项。<br>安装命令可能变化，本页不复制一份会过期的版本。</p></div>
+    <div class="hero-content"><p class="hero-eyebrow">// path a · follow it line by line</p><h1>Claude Code<br>从安装到第一句话。</h1><p class="hero-sub">不用先学会终端。照着页面一步步做，看到版本号、收到正常回复，<br>再进入自己的第一个练习文件夹。</p><div class="btn-group"><a class="btn btn-primary" href="#install">→ 从安装开始</a><a class="btn btn-secondary" href="#troubleshoot">我遇到报错</a></div></div>
   </section>
 
-  <section class="section">
+  <section class="section" id="install">
     <div class="container">
-      <div class="section-hd reveal"><div class="section-tag">Official First</div><h2 class="section-title">四步完成可用验证</h2></div>
-      <div class="steps reveal" style="max-width:760px;margin:0 auto;">
-        <div class="step"><div class="step-num">1</div><div class="step-body"><h3>打开官方安装文档</h3><p>核对当前系统要求、支持范围和可用登录方式。遇到不一致，以官方页面为准。</p><a href="https://code.claude.com/docs/en/getting-started" target="_blank" rel="noopener noreferrer">Anthropic 官方入门文档 ↗</a></div></div>
-        <div class="step"><div class="step-num">2</div><div class="step-body"><h3>选择官方安装方式</h3><p>按你的操作系统执行文档当前推荐的方式，不使用他人打包的安装器或账号服务。</p></div></div>
-        <div class="step"><div class="step-num">3</div><div class="step-body"><h3>在练习文件夹启动</h3><p>新建一个不含私人资料的空文件夹，在其中启动 <code>claude</code>，并使用界面提供的正规登录方式。</p></div></div>
-        <div class="step"><div class="step-num">4</div><div class="step-body"><h3>先做只读测试</h3><p>请它说明当前目录有什么、准备怎样完成任务。确认回答正确后再允许创建第一个文件。</p></div></div>
+      <div class="section-hd reveal"><div class="section-tag">Gate 1 · Install</div><h2 class="section-title">先打开终端，只选一条安装路线</h2><p class="section-desc">Windows：点开始菜单，搜索并打开 PowerShell。macOS：按 Command + 空格，输入“终端”，回车。下面 A、B 二选一，不要两条都装。</p></div>
+      <div class="grid-2 reveal">
+        <article class="card">
+          <div class="section-tag">A · Anthropic 官方</div>
+          <h3>官方页面能正常打开，就先用这条</h3>
+          <p>Windows PowerShell：</p>
+          <div class="code-block" style="margin-top:12px;"><button class="copy-btn" type="button">Copy</button><code>irm https://claude.ai/install.ps1 | iex</code></div>
+          <p style="margin-top:18px;">macOS / Linux 终端：</p>
+          <div class="code-block" style="margin-top:12px;"><button class="copy-btn" type="button">Copy</button><code>curl -fsSL https://claude.ai/install.sh | bash</code></div>
+          <p style="margin-top:18px;"><a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener noreferrer">核对 Anthropic 官方安装文档 ↗</a><br><small>来源核对：2026-07-15</small></p>
+        </article>
+        <article class="card">
+          <div class="section-tag">B · 第三方社区路线</div>
+          <h3>官方下载失败或很慢，就换这条</h3>
+          <p>Windows：右键 PowerShell，选“以管理员身份运行”：</p>
+          <div class="code-block" style="margin-top:12px;"><button class="copy-btn" type="button">Copy</button><code>irm https://get.42plugin.com/win | iex</code></div>
+          <p style="margin-top:18px;">macOS / Linux 终端：</p>
+          <div class="code-block" style="margin-top:12px;"><button class="copy-btn" type="button">Copy</button><code>curl -fsSL https://get.42plugin.com/mac | bash</code></div>
+          <p style="margin-top:18px;">这条命令由活水AI实验室提供，会安装 Claude Code、42plugin、42cc 和 Zed；它不属于 Anthropic，也不是本课程打包的文件。上游文档给出的常见安装时间是 1–3 分钟；只要终端仍有新文字就继续等。</p>
+          <p><a href="https://docs.42plugin.com/install/one-click" target="_blank" rel="noopener noreferrer">先看 42Plugin 当前安装说明 ↗</a><br><small>来源核对：2026-07-15</small></p>
+        </article>
       </div>
-      <div class="callout callout-warn reveal" style="max-width:760px;margin:32px auto 0;"><div class="callout-label">安全边界</div><p>保留权限确认，先看计划再允许修改。课程不提供修改地区、代办账号、共享凭据或非官方安装包；账号与可用性问题请查阅 Anthropic 官方支持渠道。</p></div>
+      <div class="callout callout-warn reveal" style="max-width:820px;margin:32px auto 0;"><div class="callout-label">运行前看一眼</div><p>上面的命令都会从网站下载并执行脚本。确认网址与本页一致；如果安装内容、发布方或权限提示和说明不符，先按 Ctrl + C 停止。第三方路线解决的是安装与配置便利，不代表 Anthropic 官方背书。</p></div>
     </div>
   </section>
 
   <section class="section">
-    <div class="container"><div class="reveal" style="text-align:center;"><div class="section-tag">Next</div><h2 class="section-title">收到正常回复就够了</h2><p class="section-desc" style="margin-bottom:30px;">先完成一个小网页，再逐渐增加工具和复杂度。</p><div class="btn-group" style="justify-content:center;"><a class="btn btn-primary" href="../../starter/">→ 搭建第一个网页</a><a class="btn btn-secondary" href="../codex/">比较 Codex 路线</a></div></div></div>
+    <div class="container">
+      <div class="section-hd reveal"><div class="section-tag">Gate 2 · Verify</div><h2 class="section-title">关掉终端，重新打开，再验收安装</h2><p class="section-desc">安装完成后不要在旧窗口里继续。关闭它，重新打开 PowerShell 或终端，然后逐行运行：</p></div>
+      <div class="code-block reveal" style="max-width:760px;margin:0 auto;"><button class="copy-btn" type="button">Copy</button><code>claude --version
+claude doctor</code></div>
+      <div class="callout reveal" style="max-width:760px;margin:26px auto 0;"><div class="callout-label">这一关怎样算过</div><p><code>claude --version</code> 显示版本号；<code>claude doctor</code> 没有需要立即处理的阻断项。先过这一关，再配置模型。</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-hd reveal"><div class="section-tag">Gate 3 · Connect</div><h2 class="section-title">让 Claude Code 真正回你一句话</h2><p class="section-desc">有 Anthropic 可用账号走 A；没有就按 B 的小白默认路线走。API Key 是“给软件使用的模型密码”，不要发给任何人。</p></div>
+      <div class="grid-2 reveal">
+        <article class="card">
+          <div class="section-tag">A · Anthropic 登录</div>
+          <h3>在终端运行</h3>
+          <div class="code-block" style="margin-top:14px;"><button class="copy-btn" type="button">Copy</button><code>claude</code></div>
+          <p style="margin-top:18px;">按照终端和浏览器里的官方提示完成登录，再回到终端。可用账号类型与支持范围会变化，遇到不一致以 <a href="https://code.claude.com/docs/en/setup#authenticate" target="_blank" rel="noopener noreferrer">Anthropic 当前说明 ↗</a> 为准。</p>
+        </article>
+        <article class="card">
+          <div class="section-tag">B · 用 42cc 配置</div>
+          <h3>没有现成选择时，默认用 DeepSeek</h3>
+          <p>先打开 <a href="https://api-docs.deepseek.com/" target="_blank" rel="noopener noreferrer">DeepSeek 官方 API 文档 ↗</a>，从页面进入官方平台并创建 API Key。账号、可用模型和费用以平台当前页面为准；如果你已有其他提供方的正规 API Key，也可以继续用原来的。</p>
+          <p>拿到 Key 后，在新终端运行：</p>
+          <div class="code-block" style="margin-top:14px;"><button class="copy-btn" type="button">Copy</button><code>42cc</code></div>
+          <p style="margin-top:18px;">打开“配置” → “新增配置” → “用于”选 Claude Code → 提供方选 DeepSeek → 填 API Key → 保留 42cc 当前预填的模型设置 → “测试连接” → “保存并使用”。只点“保存”还没有写入 Claude Code。</p>
+          <p><a href="https://42cc.42ailab.com/docs/quickstart/" target="_blank" rel="noopener noreferrer">核对 42cc 快速入门 ↗</a><br><small>DeepSeek 与 42cc 来源核对：2026-07-15</small></p>
+        </article>
+      </div>
+      <div class="callout callout-warn reveal" style="max-width:820px;margin:28px auto 0;"><div class="callout-label">费用先说清</div><p>安装工具不等于已经获得模型额度。Anthropic 账号或第三方模型 API 都可能需要符合条件的账号和付费额度；开始前先查看你所选提供方的当前价格与规则。本课程不代办账号，也不提供付款步骤。</p></div>
+      <div class="steps reveal" style="max-width:760px;margin:30px auto 0;">
+        <div class="step"><div class="step-num">1</div><div class="step-body"><h3>重新启动 Claude Code</h3><p>官方配置和第三方配置互相切换后，关闭旧会话，打开新终端，再运行 <code>claude</code>。</p></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-body"><h3>发第一句话</h3><p>输入：<code>你好，请只回复“连接成功”。</code> 能收到正常回复，就说明最难的一步已经过了。</p></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-body"><h3>看当前状态</h3><p>输入 <code>/status</code>，确认当前配置符合你的选择。不要把屏幕里的密钥内容发给别人。</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-hd reveal"><div class="section-tag">Gate 4 · First folder</div><h2 class="section-title">进入一个空文件夹，再让它动手</h2><p class="section-desc">不要在桌面、下载目录或装着私人资料的文件夹里练习。复制与你系统匹配的一组命令。</p></div>
+      <div class="grid-2 reveal">
+        <article class="card"><h3>Windows PowerShell</h3><div class="code-block" style="margin-top:14px;"><button class="copy-btn" type="button">Copy</button><code>mkdir "$env:USERPROFILE\sandbox\my-page"
+cd "$env:USERPROFILE\sandbox\my-page"
+claude</code></div></article>
+        <article class="card"><h3>macOS / Linux 终端</h3><div class="code-block" style="margin-top:14px;"><button class="copy-btn" type="button">Copy</button><code>mkdir -p ~/sandbox/my-page
+cd ~/sandbox/my-page
+claude</code></div></article>
+      </div>
+      <div class="steps reveal" style="max-width:760px;margin:30px auto 0;">
+        <div class="step"><div class="step-num">1</div><div class="step-body"><h3>先让它说计划</h3><p>把下一页的任务发给 Claude。它应该先说明准备创建 <code>index.html</code>，而不是马上改一堆文件。</p></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-body"><h3>权限提示要看内容</h3><p>只同意你看得懂、且确实用于当前任务的操作。第一次通常只需要在当前练习文件夹创建或修改 <code>index.html</code>；范围不对就拒绝，并让它解释。</p></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-body"><h3>亲眼打开结果</h3><p>完成后打开“文件资源管理器”或 Finder，进入 <code>sandbox/my-page</code>，双击 <code>index.html</code>。浏览器里能看到网页，才算完成。</p></div></div>
+      </div>
+      <div class="btn-group reveal" style="justify-content:center;"><a class="btn btn-primary" href="../../starter/">→ 复制第一个网页任务</a></div>
+    </div>
+  </section>
+
+  <section class="section" id="troubleshoot">
+    <div class="container">
+      <div class="section-hd reveal"><div class="section-tag">Error lookup</div><h2 class="section-title">别猜，按屏幕症状处理</h2></div>
+      <div class="steps reveal" style="max-width:820px;margin:0 auto;">
+        <div class="step"><div class="step-num">1</div><div class="step-body"><h3>提示找不到 claude</h3><p>完全关闭所有 PowerShell 或终端窗口，重新打开，再运行 <code>claude --version</code>。仍然找不到，就回到上面，只重跑你选过的那条安装命令。</p></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-body"><h3>官方命令下载失败或一直不动</h3><p>按 Ctrl + C 停止，改走上面的 B 路线。不要在同一个失败命令上反复耗时间。</p></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-body"><h3>42cc 配好了，但 Claude Code 没变化</h3><p>回到 42cc，确认点的是“使用”或“保存并使用”，然后退出 Claude Code，打开新终端再运行 <code>claude</code>。</p></div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-body"><h3>能启动，但第一句话没有回复</h3><p>先运行 <code>/status</code>。第三方路线再回 42cc 测试连接并检查 API Key 是否属于当前提供方；官方路线按终端给出的登录提示重新登录。</p></div></div>
+        <div class="step"><div class="step-num">5</div><div class="step-body"><h3>权限提示看不懂</h3><p>先选拒绝，再告诉 Claude：<code>请用小白能懂的话解释这一步会读什么、改什么、为什么需要。</code> 看懂以后再决定。</p></div></div>
+      </div>
+      <div class="callout callout-warn reveal" style="max-width:820px;margin:30px auto 0;"><div class="callout-label">课程边界</div><p>课程不提供代办账号、共享凭据、付款步骤或绕过平台规则的方法，也不托管任何安装包。账号、API 与费用问题请回到对应提供方的当前官方页面确认。</p></div>
+    </div>
   </section>
 </main>
 
-<footer><div class="footer-mark">Source checked 2026-07-15</div><p class="footer-line">安装与账号信息以 Anthropic 官方文档为准</p></footer>
+<footer><div class="footer-mark">Sources checked 2026-07-15</div><p class="footer-line">Anthropic 官方路线 · 42Plugin / 42cc 第三方社区路线</p></footer>
 <script src="../../shared.js"></script>
 </body>
 </html>

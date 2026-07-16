@@ -9,6 +9,8 @@
 
 `第 0 关心法 → Claude Code / Codex 二选一 → 第一个网页 → 实操作品 → GitHub / Skill 进阶 → 可选兼容实验室`
 
+Claude Code 路线提供 Anthropic 官方安装与明确标注的 42Plugin 第三方社区安装入口，并从打开终端一直写到模型连接、第一句话、练习文件夹和报错处理；第三方脚本和应用只链接上游，不打包进仓库。
+
 | 入口 | 内容 |
 |---|---|
 | [学习路线](learn/index.html) | 心法、Claude Code、Codex、GitHub 与兼容实验 |

@@ -143,6 +143,7 @@ code:not(.code-block code) {
 }
 
 .section + .section { border-top: 1px solid rgba(255,255,255,0.03); }
+.section[id] { scroll-margin-top: 72px; }
 
 /* ============================================================
    PROGRESS BAR
@@ -815,7 +816,7 @@ code:not(.code-block code) {
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
 }
-.code-block code { color: var(--ink); }
+.code-block code { color: var(--ink); display: block; white-space: pre-wrap; padding-right: 44px; }
 
 .copy-btn {
   position: absolute;

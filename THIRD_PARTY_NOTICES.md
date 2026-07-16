@@ -50,3 +50,10 @@ The pages load JetBrains Mono, Noto Serif SC, and Outfit from Google Fonts at ru
 ## Linked product documentation
 
 Course pages link to official Claude Code, Codex, OpenAI API, GLM, GitHub, and selected upstream project documentation. Those sites and product names remain the property of their respective owners and are not bundled or relicensed here.
+
+## Linked 42Plugin and 42cc tools
+
+The Claude Code course links to public installation commands and documentation maintained by 42Plugin / 42cc. These are third-party tools from Living Water AI Lab, not Anthropic products. This repository does not include, mirror, or repackage their scripts, applications, or binaries, and its MIT license does not cover them. Review the current upstream instructions and terms before running a remote installation command:
+
+- https://docs.42plugin.com/install/one-click
+- https://42cc.42ailab.com/docs/quickstart/
