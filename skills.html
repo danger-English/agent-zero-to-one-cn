@@ -3,31 +3,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Skills — 给你的 Agent 装上超能力</title>
+<title>Skills — Agent 0→1 CN</title>
 <meta name="description" content="Skill 是什么？如何核对上游来源并安装常用 Agent Skills？">
 <meta property="og:title" content="Skills — 给你的 Agent 装上超能力">
 <meta property="og:description" content="Skill 是什么？如何用好 Skill？推荐五个核心 Skill。">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>▸</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@200;300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=1.0.0">
 </head>
 <body>
+<a class="skip-link" href="#main">跳到主要内容</a>
 
 <div class="progress" id="progress"></div>
 
-<nav class="nav">
-  <a href="index.html" class="nav-logo">claude code</a>
+<nav class="nav" aria-label="主导航">
+  <a href="index.html" class="nav-logo">agent 0→1 cn</a>
   <div class="nav-links">
-    <a href="index.html">为什么用</a>
-    <a href="install.html">怎么安装</a>
-    <a href="usage.html">怎么用好</a>
-    <a href="skills.html" class="active">Skills</a>
-    <a href="experience.html">实战经验</a>
+    <a href="index.html">首页</a>
+    <a href="learn/">学习路线</a>
+    <a href="gallery/">作品馆</a>
+    <a href="skills.html" class="active" aria-current="page">Skills</a>
+    <a href="prototype.html">GitHub 搜索</a>
   </div>
 </nav>
+
+<main id="main">
 
 <!-- ============ HERO ============ -->
 <section class="hero" style="min-height:100vh;">
@@ -38,7 +40,7 @@
       <span class="decode" data-decode-hero data-decode-delay="800" data-text="给 Agent 装上超能力">给 Agent 装上超能力</span>
     </h1>
     <p class="hero-sub">
-      <span class="decode" data-decode-hero data-decode-delay="2200" data-text="Skill，让 Claude Code 从聪明的实习生，变成全能的工程师。">Skill，让 Claude Code 从聪明的实习生，变成全能的工程师。</span>
+      <span class="decode" data-decode-hero data-decode-delay="2200" data-text="Skill，把经过验证的工作方法交给你的 Agent。">Skill，把经过验证的工作方法交给你的 Agent。</span>
     </p>
   </div>
 </section>
@@ -329,7 +331,7 @@
     <div class="reveal" style="max-width:640px;margin:0 auto 28px;">
       <div class="skill-search-wrap">
         <span class="skill-search-prompt">&gt;</span>
-        <input type="text" id="skillSearch" class="skill-search-input" placeholder="我不知道叫什么，但我想…" autocomplete="off">
+        <input type="text" id="skillSearch" class="skill-search-input" aria-label="搜索 Skill" maxlength="200" placeholder="我不知道叫什么，但我想…" autocomplete="off">
         <span class="skill-search-count" id="skillCount"></span>
       </div>
     </div>
@@ -366,10 +368,10 @@
     <div class="reveal" style="max-width:800px;margin:40px auto 0;text-align:center;">
       <div class="card" style="padding:32px;">
         <p style="font-size:15px;color:var(--ink-1);margin:0 0 8px;">找不到你需要的 Skill？</p>
-        <p class="hint-text" style="margin:0 0 16px;">描述你想要的能力，我帮你核对上游来源和安装方式。</p>
+        <p class="hint-text" style="margin:0 0 16px;">描述你想要的能力，下一步会打开公开 GitHub Issue 草稿；不要填写私人信息。</p>
         <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-          <input type="text" id="skillRequest" class="skill-search-input" placeholder="例如：帮我把 Markdown 转成 Word 文档" style="max-width:380px;font-size:13px;padding:10px 16px;">
-          <button id="submitRequest" class="btn btn-primary" style="padding:10px 24px;font-size:13px;">提交需求</button>
+          <input type="text" id="skillRequest" class="skill-search-input" aria-label="Skill 功能需求" maxlength="200" placeholder="例如：帮我把 Markdown 转成 Word 文档" style="max-width:380px;font-size:13px;padding:10px 16px;">
+          <button id="submitRequest" type="button" class="btn btn-primary" style="padding:10px 24px;font-size:13px;">创建 Issue 草稿</button>
           <a href="prototype.html" class="btn btn-outline" style="padding:10px 24px;font-size:13px;border-color:rgba(245,166,35,0.4);color:var(--accent);">全网搜索实验</a>
         </div>
         <p id="requestFeedback" class="hint-text" style="margin-top:12px;display:none;"></p>
@@ -466,17 +468,17 @@
         <p class="pull-quote"><span class="decode" data-text="这就是 Skill 的意义。">这就是 Skill 的意义。</span></p>
       </div>
       <div class="btn-group">
-        <a href="usage.html" class="btn btn-primary">← 返回使用指南</a>
-        <a href="install.html" class="btn btn-secondary">回看安装指南</a>
+        <a href="prototype.html" class="btn btn-primary">→ 搜索更多上游项目</a>
+        <a href="learn/github/" class="btn btn-secondary">学习 GitHub 进阶</a>
       </div>
     </div>
   </div>
 </section>
+</main>
 
 <footer>
-  <div class="footer-mark">Made with Claude Code</div>
-  <p class="footer-line">by 小满 · 2026</p>
-  <p class="footer-line en">This page was made by Claude Code — and so can yours.</p>
+  <div class="footer-mark">Agent 0→1 CN · upstream skill index</div>
+  <p class="footer-line">只提供上游来源与安装说明 · 2026</p>
 </footer>
 
 <script defer src="three.min.js"></script>
@@ -499,6 +501,31 @@ function copyInstall(btn, cmd) {
     btn.textContent = '复制失败';
     setTimeout(() => { btn.textContent = '复制安装命令'; }, 2000);
   });
+}
+
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  })[char]);
+}
+
+function safeGitHubUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && url.hostname === 'github.com' && /^\/[^/]+\/[^/]+(?:\/|$)/.test(url.pathname)
+      ? url.href
+      : '';
+  } catch {
+    return '';
+  }
+}
+
+function isTrustedInstallCommand(command, sourceUrl) {
+  const match = String(command ?? '').match(/^npx skills add ([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)(?: --skill ([A-Za-z0-9_.-]+))?$/);
+  const safeUrl = safeGitHubUrl(sourceUrl);
+  if (!match || !safeUrl) return false;
+  const parts = new URL(safeUrl).pathname.split('/').filter(Boolean);
+  return match[1].toLowerCase() === `${parts[0]}/${parts[1]}`.toLowerCase();
 }
 
 // ============ Skill Search Engine ============
@@ -527,7 +554,7 @@ function copyInstall(btn, cmd) {
 
   function renderPills(cats) {
     pillsEl.innerHTML = cats.map(c =>
-      `<button class="cat-pill${c.id === 'all' ? ' active' : ''}" data-cat="${c.id}">${c.icon} ${c.name}</button>`
+      `<button type="button" class="cat-pill${c.id === 'all' ? ' active' : ''}" data-cat="${escapeHtml(c.id)}">${escapeHtml(c.icon)} ${escapeHtml(c.name)}</button>`
     ).join('');
     pillsEl.addEventListener('click', e => {
       const pill = e.target.closest('.cat-pill');
@@ -557,17 +584,19 @@ function copyInstall(btn, cmd) {
     countEl.textContent = skills.length + ' 个结果';
 
     resultsEl.innerHTML = skills.map(s => {
-      const command = encodeURIComponent(s.installCmd);
+      const sourceUrl = safeGitHubUrl(s.url);
+      const trustedCommand = isTrustedInstallCommand(s.installCmd, sourceUrl);
+      const command = trustedCommand ? encodeURIComponent(s.installCmd) : '';
       return `
       <div class="skill-result-card">
-        <div class="card-cat">${s.category}</div>
-        <div class="card-name">${s.name}</div>
-        <div class="card-desc">${s.zhDesc}</div>
+        <div class="card-cat">${escapeHtml(s.category)}</div>
+        <div class="card-name">${escapeHtml(s.name)}</div>
+        <div class="card-desc">${escapeHtml(s.zhDesc)}</div>
         <div class="card-footer">
-          <span class="card-source">来源：${s.sourceLabel}</span>
+          <span class="card-source">来源：${escapeHtml(s.sourceLabel)}</span>
           <span class="card-actions">
-            <button class="card-action" onclick="copyEncodedInstall(this, '${command}')">复制命令</button>
-            <a class="card-action" href="${s.url}" target="_blank" rel="noopener">查看上游</a>
+            ${trustedCommand ? `<button type="button" class="card-action" onclick="copyEncodedInstall(this, '${command}')">复制命令</button>` : `<code class="card-source">未验证命令：${escapeHtml(s.installCmd || '无')}</code>`}
+            ${sourceUrl ? `<a class="card-action" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">查看上游</a>` : '<span class="card-source">来源未通过校验</span>'}
           </span>
         </div>
       </div>`;
@@ -651,8 +680,9 @@ function copyInstall(btn, cmd) {
     document.getElementById('aiResultText').textContent = '离线匹配：' + skill.name + ' — ' + skill.desc;
     const dl = document.getElementById('aiResultDownload');
     const note = document.getElementById('aiResultNote');
-    dl.style.display = 'inline-block';
-    dl.href = skill.url;
+    const sourceUrl = safeGitHubUrl(skill.url);
+    dl.style.display = sourceUrl ? 'inline-block' : 'none';
+    dl.href = sourceUrl || '#';
     dl.target = '_blank';
     dl.rel = 'noopener';
     dl.textContent = '查看上游来源';
@@ -674,10 +704,8 @@ function copyInstall(btn, cmd) {
     aiLoading.style.display = 'block';
 
     try {
-      const API_BASE = location.hostname === 'localhost' || location.hostname === '127.0.0.1'
-        ? location.origin
-        : 'https://claude-code-intro-zeta.vercel.app';
-      const resp = await fetch(API_BASE + '/api/concierge', {
+      if (location.protocol === 'file:' || location.hostname.endsWith('.github.io')) throw new Error('static-host');
+      const resp = await fetch(new URL('/api/concierge', location.origin), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ query }),
@@ -708,7 +736,9 @@ function copyInstall(btn, cmd) {
       const source = document.getElementById('aiResultSource');
       const note = document.getElementById('aiResultNote');
 
-      if (data.installCmd) {
+      const sourceUrl = safeGitHubUrl(data.sourceUrl);
+      const trustedCommand = isTrustedInstallCommand(data.installCmd, sourceUrl);
+      if (trustedCommand) {
         dl.style.display = 'inline-block';
         dl.textContent = '复制安装命令';
         dl.href = '#';
@@ -721,30 +751,32 @@ function copyInstall(btn, cmd) {
             setTimeout(() => { dl.textContent = '复制安装命令'; }, 2000);
           });
         };
-        if (data.sourceUrl) {
-          source.href = data.sourceUrl;
-          source.style.display = 'inline-block';
-        } else {
-          source.style.display = 'none';
-        }
       } else {
         dl.style.display = 'none';
-        source.style.display = 'none';
       }
 
-      if (data.note) {
-        note.textContent = data.note;
+      source.style.display = sourceUrl ? 'inline-block' : 'none';
+      if (sourceUrl) source.href = sourceUrl;
+
+      if (data.note || (data.installCmd && !trustedCommand)) {
+        note.textContent = data.installCmd && !trustedCommand
+          ? `未验证命令（不可复制）：${data.installCmd}`
+          : data.note;
         note.style.display = 'block';
       } else {
         note.style.display = 'none';
       }
     } catch (err) {
       aiLoading.style.display = 'none';
-      aiResult.style.display = 'block';
-      document.getElementById('aiResultText').textContent = '网络错误：' + err.message;
-      document.getElementById('aiResultDownload').style.display = 'none';
-      document.getElementById('aiResultSource').style.display = 'none';
-      document.getElementById('aiResultNote').style.display = 'none';
+      const local = localMatch(query);
+      if (local) showLocalResult(local);
+      else {
+        aiResult.style.display = 'block';
+        document.getElementById('aiResultText').textContent = '本地索引没有找到匹配结果，请换个描述或使用 GitHub 搜索。';
+        document.getElementById('aiResultDownload').style.display = 'none';
+        document.getElementById('aiResultSource').style.display = 'none';
+        document.getElementById('aiResultNote').style.display = 'none';
+      }
     }
   }
 
@@ -755,13 +787,14 @@ function copyInstall(btn, cmd) {
     const val = document.getElementById('skillRequest').value.trim();
     if (!val) return;
     const fb = document.getElementById('requestFeedback');
-    fb.textContent = '已为你生成邮件草稿；请在邮件客户端确认并发送。';
+    fb.textContent = '正在打开公开 GitHub Issue 草稿；发送前请确认不含私人信息。';
     fb.style.display = 'block';
     fb.style.color = 'var(--term-green)';
     document.getElementById('skillRequest').value = '';
-    // Also copy to clipboard for the user to send
-    const mailBody = encodeURIComponent('我想要一个 Skill，能帮我：' + val);
-    window.open('mailto:3602822098@qq.com?subject=Skill需求&body=' + mailBody);
+    const issue = new URL('https://github.com/danger-English/agent-zero-to-one-cn/issues/new');
+    issue.searchParams.set('title', 'Skill request');
+    issue.searchParams.set('body', `我希望找到一个 Skill，能帮我：${val}\n\n我已确认这里不含密钥或私人信息。`);
+    window.open(issue.href, '_blank', 'noopener,noreferrer');
   });
 })();
 </script>

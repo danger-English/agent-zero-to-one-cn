@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>可选兼容实验室 — Agent 从零到一</title>
+<meta name="description" content="完成核心项目后，以可复现方式比较 GPT、GLM 等模型与 Agent 工具的组合，不把兼容实验当作默认安装路线。">
+<link rel="stylesheet" href="../../style.css?v=1.0.0">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+<div class="progress" id="progress"></div>
+<nav class="nav" aria-label="课程导航">
+  <a href="../../index.html" class="nav-logo">agent 0→1</a>
+  <div class="nav-links"><a href="../">学习路线</a><a href="../github/">GitHub</a><a href="./" class="active" aria-current="page">兼容实验室</a></div>
+</nav>
+
+<main id="main">
+  <section class="hero" style="min-height:68vh;">
+    <div class="hero-bg"></div>
+    <div class="hero-content"><p class="hero-eyebrow">// optional · after the core route</p><h1>工具不变，<br>一次只换一个变量。</h1><p class="hero-sub">GPT、GLM 等模型用于扩展实验视角：比较同一任务、同一验收标准下的差异。<br>这里不是入门必修，也不是绕过任何平台规则的方案。</p></div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-hd reveal"><div class="section-tag">Prerequisites</div><h2 class="section-title">满足三项再开始</h2></div>
+      <div class="grid-3 reveal">
+        <article class="card"><h3>项目已完成</h3><p>已有一个能运行、能复现、已保存版本的核心项目。</p></article>
+        <article class="card"><h3>结果可比较</h3><p>准备固定任务、输入文件和验收清单，不用主观印象代替证据。</p></article>
+        <article class="card"><h3>渠道可核验</h3><p>只使用各提供方官方文档、正规账号和明确支持的接口。</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-hd reveal"><div class="section-tag">Experiment</div><h2 class="section-title">一份最小实验记录</h2><p class="section-desc">模型名不是结论。保留输入、产出和人工验收，别一次更换多个条件。</p></div>
+      <div class="code-block reveal" style="max-width:760px;margin:0 auto;"><button class="copy-btn" type="button">Copy</button><code>任务：修复同一个移动端横向滚动问题
+固定条件：相同仓库、相同提示词、相同权限、相同测试
+本次变量：模型或提供方（只改一项）
+记录：文档来源、日期、耗时、修改文件、测试结果、人工复核
+结论：适合什么，不适合什么；不从单次结果推断普遍能力</code></div>
+      <div class="grid-2 reveal" style="margin-top:28px;">
+        <article class="card"><h3>GPT / OpenAI</h3><p>从 OpenAI 官方 API 文档确认当前模型、认证和使用边界。</p><a href="https://developers.openai.com/api/docs/" target="_blank" rel="noopener noreferrer">OpenAI API 文档 ↗</a></article>
+        <article class="card"><h3>GLM / 智谱</h3><p>从智谱官方开放文档确认当前模型、认证和使用边界。</p><a href="https://docs.bigmodel.cn/cn/guide/start/quick-start" target="_blank" rel="noopener noreferrer">智谱官方文档 ↗</a></article>
+      </div>
+      <div class="callout callout-warn reveal" style="max-width:760px;margin:30px auto 0;"><div class="callout-label">实验边界</div><p>密钥只保存在本地环境变量或受控 Secret 中，绝不写进网页和仓库。第三方适配器不代表工具官方支持；先核对其源码、权限、许可证和提供方条款。课程不提供规避地域、账户或平台限制的方法。</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container"><div class="reveal" style="text-align:center;"><div class="section-tag">Finish</div><h2 class="section-title">把实验写成可复现记录</h2><p class="section-desc" style="margin-bottom:30px;">保留失败结果，它同样能帮助下一位中文初学者少走弯路。</p><a class="btn btn-primary" href="../github/">→ 回到 GitHub 进阶</a></div></div>
+  </section>
+</main>
+
+<footer><div class="footer-mark">Optional Compatibility Lab</div><p class="footer-line">官方文档入口核对于 2026-07-15</p></footer>
+<script src="../../shared.js"></script>
+</body>
+</html>

@@ -2,25 +2,26 @@
 
 ## Goal
 
-Maintain a truthful, beginner-friendly Chinese guide and Agent Skill index.
+Maintain a truthful, beginner-friendly Chinese Agent 0→1 course, original project gallery, and upstream Skill index.
 
 ## Required checks
 
 ```powershell
 npm run check
 npm test
+npm run build:release -- --dry-run
 ```
 
-Preview changed HTML in a browser. For user-visible changes, verify the exact route and local assets.
+Preview changed HTML at desktop and 390px width. Check keyboard access, reduced motion, local assets, and unexpected network requests.
 
 ## Repository rules
 
-- Do not vendor or repackage third-party Agent Skills.
-- Return upstream URLs and install commands from both APIs.
-- Keep the upstream search non-transactional and limited to public project metadata.
-- Do not publish region-circumvention, proxy-node, virtual-card, or policy-evasion instructions.
-- Do not claim usage, adoption, prices, availability, or policy facts without a source and verification date.
-- Never commit secrets or local-only settings.
-- Keep changes scoped; preserve existing visual language unless the task is a redesign.
+- Keep Claude Code and Codex as equal beginner paths; place model compatibility experiments after the core project.
+- Do not vendor or repackage third-party Skills, installers, executables, archives, screenshots, or private course material.
+- APIs return upstream public metadata and install commands only; no public LLM endpoint.
+- Do not publish account, payment, region-circumvention, proxy-node, temporary-number, or policy-evasion instructions.
+- Facts about products, policies, availability, prices, or adoption require a source and verification date.
+- Never commit credentials, personal data, absolute user paths, or local settings.
+- Release only the paths in `release-files.txt`; generated ZIP files stay outside Git history.
 
 See `CLAUDE.md` for architecture and API contracts.

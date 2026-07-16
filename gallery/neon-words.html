@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="在浏览器本地制作霓虹文字招牌。"><title>霓虹一句话｜作品馆</title>
+  <style>
+    :root{color-scheme:dark;--night:#08090e;--tube:#65f7ff;--glow:24px}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--night);color:#e9e8ef;font-family:"Microsoft YaHei UI",sans-serif;background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:34px 34px}a{color:inherit;text-underline-offset:4px}
+    .skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:#fff;color:#000;padding:.7rem;z-index:3}header,main{width:min(1080px,calc(100% - 32px));margin:auto}header{display:flex;justify-content:space-between;padding:22px 0;font:700 .76rem ui-monospace,monospace;color:#aaa9b3}
+    main{margin-top:clamp(20px,7vw,70px)}.sign{min-height:410px;border:1px solid #343440;border-radius:28px;display:grid;place-items:center;padding:34px;position:relative;overflow:hidden;background:#0c0d13;box-shadow:inset 0 0 70px #000}.sign:before{content:"OPEN LATE · MAKE SMALL THINGS · 0→1";position:absolute;top:22px;font:600 .64rem ui-monospace,monospace;letter-spacing:.2em;color:#5d5c68}
+    .neon{margin:0;max-width:100%;text-align:center;color:#fff;font:900 clamp(3rem,10vw,8rem)/1.05 "KaiTi","STKaiti",serif;overflow-wrap:anywhere;-webkit-text-stroke:2px var(--tube);text-shadow:0 0 3px #fff,0 0 calc(var(--glow)*.45) var(--tube),0 0 var(--glow) var(--tube),0 0 calc(var(--glow)*1.8) var(--tube);animation:flicker 4.5s infinite}
+    form{width:min(740px,100%);margin:-28px auto 60px;position:relative;background:#12131b;border:1px solid #3b3a47;border-radius:18px;padding:24px;box-shadow:0 18px 50px #000;display:grid;grid-template-columns:1fr 160px;gap:18px 24px}label{display:block;margin-bottom:.45rem;font:700 .72rem ui-monospace,monospace;color:#aaa9b3;letter-spacing:.1em}input[type=text],select{width:100%;border:1px solid #555461;border-radius:8px;background:#090a0f;color:#fff;padding:.8rem;font:inherit}input[type=range]{width:100%;accent-color:var(--tube)}input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--tube);outline-offset:3px}.wide,.privacy{grid-column:1/-1}.privacy{margin:0;color:#797884;font-size:.78rem}
+    @keyframes flicker{0%,18%,22%,25%,53%,57%,100%{opacity:1}20%,24%,55%{opacity:.72}}@media(max-width:620px){form{grid-template-columns:1fr}.wide,.privacy{grid-column:1}.sign{min-height:330px}}@media(prefers-reduced-motion:reduce){.neon{animation:none}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a><header><a href="index.html">← 作品馆</a><span>BONUS 04 · OPTIONAL PLAY</span></header>
+  <main id="main" tabindex="-1"><section class="sign" aria-label="霓虹招牌预览"><h1 class="neon" id="preview">去做一点什么</h1></section>
+    <form id="editor"><div><label for="words">招牌文字</label><input id="words" type="text" maxlength="20" value="去做一点什么"></div><div><label for="color">灯管颜色</label><select id="color"><option value="#65f7ff">冰蓝</option><option value="#ff62bb">桃红</option><option value="#c7ff5d">青柠</option><option value="#ffb34f">琥珀</option></select></div><div class="wide"><label for="glow">光晕强度</label><input id="glow" type="range" min="8" max="42" value="24"></div><p class="privacy">可选试玩 · 输入只在当前页面显示，不会上传或保存。</p></form>
+  </main>
+  <script>
+    const words=document.querySelector('#words'),color=document.querySelector('#color'),glow=document.querySelector('#glow'),preview=document.querySelector('#preview');document.querySelector('#editor').addEventListener('input',()=>{preview.textContent=words.value.trim()||'点亮一句话';document.documentElement.style.setProperty('--tube',color.value);document.documentElement.style.setProperty('--glow',`${glow.value}px`)});
+  </script>
+</body>
+</html>

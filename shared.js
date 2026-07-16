@@ -1,6 +1,8 @@
 // ============================================================
-// shared.js — Claude Code Intro Site
+// shared.js — Agent 0→1 CN
 // ============================================================
+
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 // ---- Progress Bar ----
 const progress = document.getElementById('progress');
@@ -68,14 +70,24 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   a.addEventListener('click', e => {
     e.preventDefault();
     const target = document.querySelector(a.getAttribute('href'));
-    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (target) {
+      target.scrollIntoView({ behavior: prefersReducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
+      if (a.classList.contains('skip-link')) {
+        const hadTabIndex = target.hasAttribute('tabindex');
+        if (!hadTabIndex) target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+        if (!hadTabIndex) {
+          target.addEventListener('blur', () => target.removeAttribute('tabindex'), { once: true });
+        }
+      }
+    }
   });
 });
 
 // ---- Nav scroll active ----
 function updateNavActive() {
   const sections = document.querySelectorAll('section[id]');
-  const links = document.querySelectorAll('.nav-links a');
+  const links = document.querySelectorAll('.nav-links a[href^="#"]');
   let current = '';
   sections.forEach(s => {
     if (window.scrollY >= s.offsetTop - 200) current = s.getAttribute('id');
@@ -142,6 +154,12 @@ function decodeRun(el, opts) {
 (function() {
   const decodeEls = document.querySelectorAll('.decode');
   if (!decodeEls.length) return;
+  if (prefersReducedMotion.matches) {
+    decodeEls.forEach(el => {
+      if (el.dataset.text) el.textContent = el.dataset.text;
+    });
+    return;
+  }
 
   decodeEls.forEach(el => {
     if (el.dataset.decodeHero !== undefined) {
@@ -229,7 +247,7 @@ document.querySelectorAll('.btn').forEach(btn => {
 // ============================================================
 (function() {
   // Skip on touch devices
-  if ('ontouchstart' in window) return;
+  if ('ontouchstart' in window || prefersReducedMotion.matches) return;
 
   const COLORS = {
     'index.html':    { core: '#FF5F57', glow: 'rgba(255,95,87,' },

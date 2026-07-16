@@ -37,6 +37,8 @@ SOFTWARE.
 
 `skills.html`, `skills-data.js`, and the API responses link to third-party Agent Skill projects. Those projects are not included in this repository and are not covered by this repository's MIT license. Users must review each upstream project's license before installation.
 
+`starter/personal-page-polish/SKILL.md` is a first-party example covered by this repository's MIT license.
+
 ## Google Fonts
 
 The pages load JetBrains Mono, Noto Serif SC, and Outfit from Google Fonts at runtime. Font files are not included in this repository. Each family is available under the SIL Open Font License 1.1; see the upstream `OFL.txt` files:
@@ -45,6 +47,6 @@ The pages load JetBrains Mono, Noto Serif SC, and Outfit from Google Fonts at ru
 - https://github.com/google/fonts/tree/main/ofl/notoserifsc
 - https://github.com/google/fonts/tree/main/ofl/outfit
 
-## Linked third-party tools
+## Linked product documentation
 
-`install.html` links to the independent CC Switch project for optional multi-model configuration. CC Switch is not included in this repository and is not covered by this repository's MIT license. Obtain it only from its upstream repository or official release page, and review its license, security notes, and provider terms before use.
+Course pages link to official Claude Code, Codex, OpenAI API, GLM, GitHub, and selected upstream project documentation. Those sites and product names remain the property of their respective owners and are not bundled or relicensed here.
